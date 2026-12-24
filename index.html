@@ -1,0 +1,1398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Youth Heart Visit Prep</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Alice&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --ink: #000000;
+      --paper: #ffffff;
+      --border: #000000;
+      --callout-bg: #f7f7f7;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 24px;
+      font-family: 'Alice', Georgia, serif;
+      color: var(--ink);
+      background-color: var(--paper);
+      line-height: 1.5;
+    }
+
+    .page-shell {
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    h1, h2, h3, h4, p, label, li, legend {
+      color: var(--ink);
+    }
+
+    h1 {
+      font-size: 1.85rem;
+      margin: 0 0 8px;
+    }
+
+    .section-block {
+      border: 2px solid var(--border);
+      padding: 20px;
+      margin-top: 24px;
+      background-color: var(--paper);
+    }
+
+    .section-title {
+      font-size: 1.4rem;
+      margin: 0 0 14px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .q-card {
+      border: 1px solid var(--border);
+      padding: 14px 16px;
+      margin-bottom: 14px;
+      background-color: var(--paper);
+    }
+
+    .q-card:last-child {
+      margin-bottom: 0;
+    }
+
+    .q-heading {
+      font-size: 1.05rem;
+      margin: 0 0 10px;
+    }
+
+    .sub-q {
+      border-top: 1px dashed var(--border);
+      margin-top: 12px;
+      padding-top: 12px;
+    }
+
+    .option-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .option-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      cursor: pointer;
+    }
+
+    .option-row input {
+      margin-top: 4px;
+      flex-shrink: 0;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    select {
+      font-family: 'Alice', Georgia, serif;
+      color: var(--ink);
+      background-color: var(--paper);
+      border: 1px solid var(--border);
+      padding: 6px 10px;
+      font-size: 1rem;
+      margin-top: 6px;
+    }
+
+    input[type="text"] {
+      width: 100%;
+      max-width: 440px;
+    }
+
+    input[type="number"] {
+      width: 140px;
+    }
+
+    .callout-box {
+      border: 2px solid var(--border);
+      background-color: var(--callout-bg);
+      padding: 14px 16px;
+      margin: 14px 0;
+    }
+
+    .callout-box h3 {
+      margin: 0 0 6px;
+      font-size: 1.08rem;
+    }
+
+    .callout-box ul {
+      margin: 6px 0 0;
+      padding-left: 20px;
+    }
+
+    .summary-section {
+      border: 2px solid var(--border);
+      padding: 20px;
+      margin-top: 28px;
+      background-color: var(--paper);
+    }
+
+    .summary-item {
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .summary-item:last-of-type {
+      border-bottom: none;
+    }
+
+    button {
+      font-family: 'Alice', Georgia, serif;
+      color: var(--ink);
+      background-color: var(--paper);
+      border: 2px solid var(--border);
+      padding: 8px 14px;
+      font-size: 1rem;
+      cursor: pointer;
+      margin-top: 12px;
+      margin-right: 10px;
+    }
+
+    button:hover {
+      text-decoration: underline;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    @media print {
+      body {
+        padding: 0;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .section-block, .q-card, .callout-box, .summary-section {
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-shell" id="visit-prep-app">
+    <header>
+      <h1>Youth Heart Visit Prep</h1>
+      <p>
+        Use this guide to organize what happened during recent episodes, your personal and family heart history, and an optional 5-minute standing heart rate check to share with a parent, guardian, or healthcare provider.
+      </p>
+      <div class="no-print">
+        <button type="button" id="print-summary-btn">Print / Save Summary</button>
+        <button type="button" id="reset-all-btn">Clear All Answers</button>
+      </div>
+    </header>
+
+    <!-- ==================== SECTION 1: RECENT EPISODE LOG ==================== -->
+    <section class="section-block" id="section-episode" aria-label="Recent Episode Log">
+      <h2 class="section-title">Recent Episode Log</h2>
+
+      <!-- Q1 -->
+      <div class="q-card">
+        <h3 class="q-heading">Q1. What was the main thing you noticed in your chest or heart? (Select all that apply)</h3>
+        <div class="option-list">
+          <label class="option-row">
+            <input type="checkbox" name="ep_q1" value="fast" data-clinical="Tachycardia / rapid palpitations" />
+            <span>Heart beating very fast</span>
+          </label>
+          <label class="option-row">
+            <input type="checkbox" name="ep_q1" value="pounding" data-clinical="Forceful / pounding palpitations" />
+            <span>Heart beating very hard or pounding</span>
+          </label>
+          <label class="option-row">
+            <input type="checkbox" name="ep_q1" value="irregular" data-clinical="Irregular / ectopic sensation" />
+            <span>Heart felt like it skipped a beat, fluttered, or flipped</span>
+          </label>
+          <label class="option-row">
+            <input type="checkbox" name="ep_q1" value="tightness" data-clinical="Chest pressure / tightness" />
+            <span>Chest tightness, pressure, or squeezing</span>
+          </label>
+          <label class="option-row">
+            <input type="checkbox" name="ep_q1" value="sharp_pain" data-clinical="Sharp / pleuritic-type chest pain" />
+            <span>Sharp or stabbing chest pain</span>
+          </label>
+          <label class="option-row">
+            <input type="checkbox" name="ep_q1" value="short_breath" data-clinical="Dyspnea" />
+            <span>Couldn't take a full breath / out of breath</span>
+          </label>
+          <label class="option-row">
+            <input type="checkbox" name="ep_q1" value="dizzy_only" data-clinical="Isolated dizziness or presyncope" />
+            <span>Felt dizzy, faint, or off-balance without noticing my heart</span>
+          </label>
+        </div>
+
+        <!-- Q5, Q6, Q7 if Q1 has racing, pounding, or fluttering -->
+        <div id="q1-rhythm-followup" class="sub-q hidden">
+          <p><strong>Follow-up for racing, pounding, or fluttering (onset &amp; offset pattern):</strong></p>
+
+          <div class="sub-q">
+            <h4 class="q-heading">Q5. How did it START?</h4>
+            <div class="option-list">
+              <label class="option-row">
+                <input type="radio" name="ep_q5" value="sudden" data-clinical="Abrupt onset" />
+                <span>Suddenly — like flipping a light switch (went from normal to fast in 1 second)</span>
+              </label>
+              <label class="option-row">
+                <input type="radio" name="ep_q5" value="gradual" data-clinical="Gradual onset" />
+                <span>Gradually — ramped up over seconds or minutes</span>
+              </label>
+              <label class="option-row">
+                <input type="radio" name="ep_q5" value="unclear" data-clinical="Unclear onset" />
+                <span>Not sure / noticed it after it already started</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="sub-q">
+            <h4 class="q-heading">Q6. How did it STOP?</h4>
+            <div class="option-list">
+              <label class="option-row">
+                <input type="radio" name="ep_q6" value="abrupt" data-clinical="Abrupt offset" />
+                <span>Suddenly — dropped right back to normal in 1 second</span>
+              </label>
+              <label class="option-row">
+                <input type="radio" name="ep_q6" value="gradual" data-clinical="Gradual offset" />
+                <span>Gradually — slowly calmed down over minutes</span>
+              </label>
+              <label class="option-row">
+                <input type="radio" name="ep_q6" value="ongoing" data-clinical="Ongoing episode" />
+                <span>Still happening right now</span>
+              </label>
+              <label class="option-row">
+                <input type="radio" name="ep_q6" value="unclear" data-clinical="Unclear offset" />
+                <span>Not sure</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="sub-q">
+            <h4 class="q-heading">Q7. Did anything specific help it stop?</h4>
+            <div class="option-list">
+              <label class="option-row">
+                <input type="checkbox" name="ep_q7" value="rest_lie" data-clinical="Episode relief: resting or lying down" />
+                <span>Resting / lying down</span>
+              </label>
+              <label class="option-row">
+                <input type="checkbox" name="ep_q7" value="water" data-clinical="Episode relief: drinking water" />
+                <span>Drinking water</span>
+              </label>
+              <label class="option-row">
+                <input type="checkbox" name="ep_q7" value="slow_breaths" data-clinical="Episode relief: taking slow deep breaths" />
+                <span>Taking slow deep breaths</span>
+              </label>
+              <label class="option-row">
+                <input type="checkbox" name="ep_q7" value="vagal_strain" data-clinical="Episode relief: coughing or bearing down / Valsalva-like maneuver" />
+                <span>Coughing or bearing down (like straining)</span>
+              </label>
+              <label class="option-row">
+                <input type="checkbox" name="ep_q7" value="nothing" data-clinical="Episode stopped spontaneously without intervention" />
+                <span>Nothing (it stopped on its own)</span>
+              </label>
+              <label class="option-row">
+                <input type="checkbox" name="ep_q7" value="still_going" data-clinical="Episode still ongoing" />
+                <span>Still going</span>
+              </label>
+              <label class="option-row">
+                <input type="checkbox" name="ep_q7" value="other" id="ep_q7_other_cb" data-clinical="Episode relief: other" />
+                <span>Other</span>
+              </label>
+            </div>
+            <div id="ep-q7-other-wrap" class="hidden">
+              <label for="ep_q7_other_text" data-clinical="Other relief method details">Specify other relief:</label><br />
+              <input type="text" id="ep_q7_other_text" name="ep_q7_other_text" placeholder="Type what helped" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Q2 -->
+      <div class="q-card">
+        <h3 class="q-heading">Q2. When did this episode happen?</h3>
+        <label for="ep_q2" data-clinical="Episode date and approximate time">
+          Date &amp; approximate time (e.g., Morning / Afternoon / Evening / Woke me up from sleep)
+        </label><br />
+        <input type="text" id="ep_q2" name="ep_q2" placeholder="e.g., May 10, evening or woke me up from sleep" />
+      </div>
+
+      <!-- Q3 -->
+      <div class="q-card">
+        <h3 class="q-heading">Q3. How long did the main feeling last?</h3>
+        <div class="option-list">
+          <label class="option-row">
+            <input type="radio" name="ep_q3" value="under_1m" data-clinical="Brief/transient (<1 min)" />
+            <span>A few seconds (less than 1 minute)</span>
+          </label>
+          <label class="option-row">
+            <input type="radio" name="ep_q3" value="1_to_5m" data-clinical="Short duration (1–5 min)" />
+            <span>1 to 5 minutes</span>
+          </label>
+          <label class="option-row">
+            <input type="radio" name="ep_q3" value="5_to_20m" data-clinical="Moderate duration (5–20 min)" />
+            <span>5 to 20 minutes</span>
+          </label>
+          <label class="option-row">
+            <input type="radio" name="ep_q3" value="20_to_60m" data-clinical="Prolonged (20–60 min)" />
+            <span>20 to 60 minutes</span>
+          </label>
+          <label class="option-row">
+            <input type="radio" name="ep_q3" value="over_1h" data-clinical="Sustained (>1 hr)" />
+            <span>More than 1 hour</span>
+          </label>
+          <label class="option-row">
+            <input type="radio" name="ep_q3" value="not_sure" data-clinical="Duration uncertain" />
+            <span>Not sure</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Q4 -->
+      <div class="q-card">
+        <h3 class="q-heading">Q4. How often has something similar happened recently?</h3>
+        <div class="option-list">
+          <label class="option-row">
+            <input type="radio" name="ep_q4" value="first_time" data-clinical="Episode frequency: first time ever" />
+            <span>First time ever</span>
+          </label>
+          <label class="option-row">
+            <input type="radio" name="ep_q4" value="few_times_month" data-clinical="Episode frequency: a few times a month" />
+            <span>A few times a month</span>
+          </label>
+          <label class="option-row">
+            <input type="radio" name="ep_q4" value="weekly" data-clinical="Episode frequency: weekly" />
+            <span>Weekly</span>
+          </label>
+          <label class="option-row">
+            <input type="radio" name="ep_q4" value="several_times_week" data-clinical="Episode frequency: several times a week" />
+            <span>Several times a week</span>
+          </label>
+          <label class="option-row">
+            <input type="radio" name="ep_q4" value="almost_every_day" data-clinical="Episode frequency: almost every day" />
+            <span>Almost every day</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Q8 & Q8b -->
+      <div class="q-card">
+        <h3 class="q-heading">Q8. What were you doing right before it started? (Single choice)</h3>
+        <div class="option-list">
+          <label class="option-row">
+            <input type="radio" name="ep_q8" value="lying_flat" data-clinical="Supine / at rest" />
+            <span>Lying flat in bed / resting</span>
+          </label>
+          <label class="option-row">
+            <input type="radio" name="ep_q8" value="sitting_quietly" data-clinical="Seated at rest" />
+            <span>Sitting quietly (e.g., desk, couch, car)</span>
+          </label>
+          <label class="option-row">
+            <input type="radio" name="ep_q8" value="standing_up" data-clinical="Orthostatic transition (standing up)" />
+            <span>Standing up from sitting or lying down</span>
+          </label>
+          <label class="option-row">
+            <input type="radio" name="ep_q8" value="standing_still" data-clinical="Prolonged standing" />
+            <span>Standing still for a while (e.g., in line, shower, assembly)</span>
+          </label>
+          <label class="option-row">
+            <input type="radio" name="ep_q8" value="light_movement" data-clinical="Light exertion" />
+            <span>Walking or light movement</span>
+          </label>
+          <label class="option-row">
+            <input type="radio" name="ep_q8" value="intense_movement" data-clinical="Peak / active exertion" />
+            <span>Exercising, running, or intense movement</span>
+          </label>
+          <label class="option-row">
+            <input type="radio" name="ep_q8" value="post_exercise" data-clinical="Post-exertional recovery" />
+            <span>Right after stopping exercise</span>
+          </label>
+        </div>
+
+        <div id="q8b-followup" class="sub-q hidden">
+          <h4 class="q-heading">Q8b. Did sitting or lying back down make it feel better quickly?</h4>
+          <div class="option-list">
+            <label class="option-row">
+              <input type="radio" name="ep_q8b" value="yes" data-clinical="Symptom improved quickly with sitting or lying down: yes" />
+              <span>Yes</span>
+            </label>
+            <label class="option-row">
+              <input type="radio" name="ep_q8b" value="no" data-clinical="Symptom improved quickly with sitting or lying down: no" />
+              <span>No</span>
+            </label>
+            <label class="option-row">
+              <input type="radio" name="ep_q8b" value="did_not" data-clinical="Did not sit or lie down during episode" />
+              <span>Didn't sit or lie down</span>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Q9 -->
+      <div class="q-card">
+        <h3 class="q-heading">Q9. What was your emotional or stress level right before it started?</h3>
+        <div class="option-list">
+          <label class="option-row">
+            <input type="radio" name="ep_q9" value="calm" data-clinical="Pre-episode state: calm or relaxed" />
+            <span>Calm / relaxed</span>
+          </label>
+          <label class="option-row">
+            <input type="radio" name="ep_q9" value="somewhat_stressed" data-clinical="Pre-episode state: somewhat stressed or rushed" />
+            <span>Somewhat stressed or rushed</span>
+          </label>
+          <label class="option-row">
+            <input type="radio" name="ep_q9" value="very_anxious" data-clinical="Pre-episode state: very anxious, scared, or upset" />
+            <span>Very anxious, scared, or upset</span>
+          </label>
+          <label class="option-row">
+            <input type="radio" name="ep_q9" value="angry_excited" data-clinical="Pre-episode state: angry or excited" />
+            <span>Angry or excited</span>
+          </label>
+          <label class="option-row">
+            <input type="radio" name="ep_q9" value="woke_up" data-clinical="Pre-episode state: woke from sleep without prior emotion" />
+            <span>Woke me up from sleep (no emotion beforehand)</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Q10 + Red Flag Callout -->
+      <div class="q-card">
+        <h3 class="q-heading">Q10. Did you experience any of these during the episode? (Select all that apply)</h3>
+        <div class="option-list">
+          <label class="option-row">
+            <input type="checkbox" name="ep_q10" value="vision_dimmed" data-clinical="Presyncope (visual)" />
+            <span>Vision dimmed, grayed out, or got tunnel vision</span>
+          </label>
+          <label class="option-row">
+            <input type="checkbox" name="ep_q10" value="autonomic" data-clinical="Autonomic / prodromal symptoms" />
+            <span>Felt hot, sweaty, clammy, or nauseous</span>
+          </label>
+          <label class="option-row">
+            <input type="checkbox" name="ep_q10" value="about_to_pass_out" data-clinical="Presyncope" />
+            <span>Felt like I was about to pass out</span>
+          </label>
+          <label class="option-row">
+            <input type="checkbox" name="ep_q10" value="passed_out" data-redflag="true" data-clinical="[RED FLAG] True syncope" />
+            <span>Actually passed out / lost consciousness</span>
+          </label>
+          <label class="option-row">
+            <input type="checkbox" name="ep_q10" value="chest_pressure" data-redflag="true" data-clinical="[RED FLAG] Exertional/ischemic-type chest discomfort" />
+            <span>Chest pressure, squeezing, or heaviness</span>
+          </label>
+          <label class="option-row">
+            <input type="checkbox" name="ep_q10" value="severe_sob" data-redflag="true" data-clinical="[RED FLAG] Disproportionate dyspnea" />
+            <span>Shortness of breath much worse than expected for what I was doing</span>
+          </label>
+          <label class="option-row">
+            <input type="checkbox" name="ep_q10" value="none" data-clinical="No associated red-flag symptoms" />
+            <span>None of these</span>
+          </label>
+        </div>
+
+        <div id="ep-redflag-callout" class="callout-box hidden" role="alert">
+          <h3>Important Care Note</h3>
+          <p data-clinical="Red-flag symptom triggered: recommend prompt medical evaluation or urgent/emergency care if ongoing">
+            Symptoms like fainting, chest pressure, or severe shortness of breath should be checked by a doctor soon or urgent care/emergency if happening right now. Please include this summary when you talk with a parent, guardian, or healthcare provider.
+          </p>
+        </div>
+      </div>
+
+      <!-- Q11 -->
+      <div class="q-card">
+        <h3 class="q-heading">Q11. How much sleep did you get the night before?</h3>
+        <div class="option-list">
+          <label class="option-row">
+            <input type="radio" name="ep_q11" value="under_5h" data-clinical="Prior night sleep: <5 hours" />
+            <span>Less than 5 hours</span>
+          </label>
+          <label class="option-row">
+            <input type="radio" name="ep_q11" value="5_to_6h" data-clinical="Prior night sleep: 5–6 hours" />
+            <span>5–6 hours</span>
+          </label>
+          <label class="option-row">
+            <input type="radio" name="ep_q11" value="7_to_8h" data-clinical="Prior night sleep: 7–8 hours" />
+            <span>7–8 hours</span>
+          </label>
+          <label class="option-row">
+            <input type="radio" name="ep_q11" value="9_plus_h" data-clinical="Prior night sleep: 9+ hours" />
+            <span>9+ hours</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Q12 -->
+      <div class="q-card">
+        <h3 class="q-heading">Q12. How was your water/fluid intake that day before the episode?</h3>
+        <div class="option-list">
+          <label class="option-row">
+            <input type="radio" name="ep_q12" value="less_than_normal" data-clinical="Fluid intake prior to episode: less than normal" />
+            <span>Less than normal (barely drank anything)</span>
+          </label>
+          <label class="option-row">
+            <input type="radio" name="ep_q12" value="about_normal" data-clinical="Fluid intake prior to episode: about normal" />
+            <span>About normal</span>
+          </label>
+          <label class="option-row">
+            <input type="radio" name="ep_q12" value="more_than_normal" data-clinical="Fluid intake prior to episode: more than normal" />
+            <span>More than normal</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Q13 & Q13b -->
+      <div class="q-card">
+        <h3 class="q-heading">Q13. Had you consumed any of these within the 6 hours before the episode? (Select all that apply)</h3>
+        <div class="option-list">
+          <label class="option-row">
+            <input type="checkbox" name="ep_q13" value="coffee_espresso" data-clinical="Recent intake (<6h): coffee, iced coffee, or espresso" />
+            <span>Coffee, iced coffee, or espresso</span>
+          </label>
+          <label class="option-row">
+            <input type="checkbox" name="ep_q13" value="energy_drink" data-clinical="Recent intake (<6h): energy drink" />
+            <span>Energy drink (e.g., Red Bull, Monster, Celsius, PRIME Energy)</span>
+          </label>
+          <label class="option-row">
+            <input type="checkbox" name="ep_q13" value="pre_workout" data-clinical="Recent intake (<6h): pre-workout or workout stimulant" />
+            <span>Pre-workout powder or workout stimulant</span>
+          </label>
+          <label class="option-row">
+            <input type="checkbox" name="ep_q13" value="caffeine_soda_tea" data-clinical="Recent intake (<6h): caffeinated soda or tea" />
+            <span>Regular or diet soda with caffeine / caffeinated tea</span>
+          </label>
+          <label class="option-row">
+            <input type="checkbox" name="ep_q13" value="nicotine_vaping" data-clinical="Recent intake (<6h): nicotine or vaping" />
+            <span>Nicotine / vaping</span>
+          </label>
+          <label class="option-row">
+            <input type="checkbox" name="ep_q13" value="none" data-clinical="No caffeine or nicotine in prior 6 hours" />
+            <span>None of these</span>
+          </label>
+        </div>
+
+        <div id="q13b-followup" class="sub-q hidden">
+          <h4 class="q-heading">Q13b. Roughly how much / how many servings?</h4>
+          <div class="option-list">
+            <label class="option-row">
+              <input type="radio" name="ep_q13b_servings" value="1_serving" data-clinical="Estimated intake amount: 1 serving" />
+              <span>1 serving</span>
+            </label>
+            <label class="option-row">
+              <input type="radio" name="ep_q13b_servings" value="2_servings" data-clinical="Estimated intake amount: 2 servings" />
+              <span>2 servings</span>
+            </label>
+            <label class="option-row">
+              <input type="radio" name="ep_q13b_servings" value="3_plus_servings" data-clinical="Estimated intake amount: 3+ servings" />
+              <span>3+ servings</span>
+            </label>
+          </div>
+          <div class="sub-q">
+            <label for="ep_q13b_note" data-clinical="Additional detail on intake amount">Optional detail / amount note:</label><br />
+            <input type="text" id="ep_q13b_note" name="ep_q13b_note" placeholder="e.g., 1 can or approximate amount" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Q14 -->
+      <div class="q-card">
+        <h3 class="q-heading">Q14. Have you been sick in the past 2 weeks (cold, flu, fever, stomach bug, or lingering cough)?</h3>
+        <div class="option-list">
+          <label class="option-row">
+            <input type="radio" name="ep_q14" value="currently_sick" data-clinical="Recent illness (past 2 weeks): currently sick" />
+            <span>Yes, currently sick</span>
+          </label>
+          <label class="option-row">
+            <input type="radio" name="ep_q14" value="recovered_2w" data-clinical="Recent illness (past 2 weeks): recovered within last 2 weeks" />
+            <span>Yes, recovered in the last 2 weeks</span>
+          </label>
+          <label class="option-row">
+            <input type="radio" name="ep_q14" value="no" data-clinical="Recent illness (past 2 weeks): none reported" />
+            <span>No</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Q15 & Q15b -->
+      <div class="q-card">
+        <h3 class="q-heading">Q15. Did you take any medications or supplements in the 24 hours before this episode? (Select all that apply)</h3>
+        <div class="option-list">
+          <label class="option-row">
+            <input type="checkbox" name="ep_q15" value="adhd_stimulant" data-clinical="Medication/supplement (<24h): prescription ADHD or stimulant medication" />
+            <span>Prescription ADHD/stimulant medication</span>
+          </label>
+          <label class="option-row">
+            <input type="checkbox" name="ep_q15" value="otc_cold_allergy" data-clinical="Medication/supplement (<24h): OTC cold, flu, allergy, or decongestant" />
+            <span>Cold, flu, allergy, or decongestant medicine (OTC)</span>
+          </label>
+          <label class="option-row">
+            <input type="checkbox" name="ep_q15" value="asthma_inhaler" data-clinical="Medication/supplement (<24h): asthma inhaler" />
+            <span>Asthma inhaler</span>
+          </label>
+          <label class="option-row">
+            <input type="checkbox" name="ep_q15" value="pain_reliever" data-clinical="Medication/supplement (<24h): pain reliever" />
+            <span>Pain reliever (e.g., ibuprofen, acetaminophen)</span>
+          </label>
+          <label class="option-row">
+            <input type="checkbox" name="ep_q15" value="herbal_supplement" data-clinical="Medication/supplement (<24h): herbal, weight-loss, or high-dose vitamin" />
+            <span>Herbal supplement, weight-loss product, or high-dose vitamin</span>
+          </label>
+          <label class="option-row">
+            <input type="checkbox" name="ep_q15" value="other_rx" data-clinical="Medication/supplement (<24h): other prescription medication" />
+            <span>Other prescription medication</span>
+          </label>
+          <label class="option-row">
+            <input type="checkbox" name="ep_q15" value="none" data-clinical="No medications or supplements in prior 24 hours" />
+            <span>None</span>
+          </label>
+        </div>
+
+        <div id="q15b-followup" class="sub-q hidden">
+          <h4 class="q-heading">Q15b. Did you recently start this, skip a dose, or change the dose?</h4>
+          <div class="option-list">
+            <label class="option-row">
+              <input type="radio" name="ep_q15b" value="started_recently" data-clinical="Medication regimen change: started recently" />
+              <span>Started recently</span>
+            </label>
+            <label class="option-row">
+              <input type="radio" name="ep_q15b" value="dose_changed" data-clinical="Medication regimen change: dose changed" />
+              <span>Dose changed</span>
+            </label>
+            <label class="option-row">
+              <input type="radio" name="ep_q15b" value="missed_dose" data-clinical="Medication regimen change: missed a dose earlier" />
+              <span>Missed a dose earlier</span>
+            </label>
+            <label class="option-row">
+              <input type="radio" name="ep_q15b" value="same_routine" data-clinical="Medication regimen change: same routine as usual" />
+              <span>Same routine as usual</span>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Q16 -->
+      <div class="q-card">
+        <h3 class="q-heading">Q16. Do you want to log another episode from the past 1–3 weeks?</h3>
+        <div class="option-list">
+          <label class="option-row">
+            <input type="radio" name="ep_q16" value="yes_ep2" data-clinical="User requested logging an additional episode (1–3 weeks)" />
+            <span>Yes (add episode 2)</span>
+          </label>
+          <label class="option-row">
+            <input type="radio" name="ep_q16" value="no_next" data-clinical="Proceeding to next section after primary episode log" />
+            <span>No (Next Section)</span>
+          </label>
+        </div>
+
+        <div id="ep2-note-box" class="sub-q hidden">
+          <label for="ep2_summary_note" data-clinical="Second episode summary note">
+            Episode 2 quick notes (what happened, when, how long, and any triggers):
+          </label><br />
+          <input type="text" id="ep2_summary_note" name="ep2_summary_note" placeholder="Enter brief details for a second episode" />
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 2: PERSONAL & FAMILY HEART HISTORY ==================== -->
+    <section class="section-block" id="section-history" aria-label="Personal and Family Heart History">
+      <h2 class="section-title">Personal &amp; Family Heart History</h2>
+
+      <!-- History Q1 -->
+      <div class="q-card">
+        <h3 class="q-heading">Q1. Before these recent episodes, have you ever had any of the following? (Select all that apply)</h3>
+        <div class="option-list">
+          <label class="option-row">
+            <input type="checkbox" name="hx_q1" value="syncope_exertion" data-clinical="[RED FLAG] Prior exertional/triggered syncope" />
+            <span>Fainted (passed out) during or right after exercise, excitement, or being startled</span>
+          </label>
+          <label class="option-row">
+            <input type="checkbox" name="hx_q1" value="syncope_other" data-clinical="Prior non-exertional syncope" />
+            <span>Fainted at another time (not during exercise)</span>
+          </label>
+          <label class="option-row">
+            <input type="checkbox" name="hx_q1" value="chest_pain_exertion" data-clinical="[RED FLAG] Prior exertional chest pain" />
+            <span>Chest pain, pressure, or tightness specifically during exercise</span>
+          </label>
+          <label class="option-row">
+            <input type="checkbox" name="hx_q1" value="sob_exertion" data-clinical="[RED FLAG] Exertional dyspnea / exercise intolerance" />
+            <span>Feeling much more out of breath or tired than peers/teammates during the same activity</span>
+          </label>
+          <label class="option-row">
+            <input type="checkbox" name="hx_q1" value="high_bp" data-clinical="History of hypertension" />
+            <span>High blood pressure told to me by a doctor</span>
+          </label>
+          <label class="option-row">
+            <input type="checkbox" name="hx_q1" value="none" data-clinical="No prior cardiac symptom flags" />
+            <span>None of these</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- History Q2 & Q2b -->
+      <div class="q-card">
+        <h3 class="q-heading">Q2. Has a doctor ever told you that you have any of the following? (Select all that apply)</h3>
+        <div class="option-list">
+          <label class="option-row">
+            <input type="checkbox" name="hx_q2" value="murmur" data-clinical="Known heart murmur" />
+            <span>A heart murmur</span>
+          </label>
+          <label class="option-row">
+            <input type="checkbox" name="hx_q2" value="congenital" data-clinical="Congenital heart disease" />
+            <span>A heart condition present since birth (congenital heart defect)</span>
+          </label>
+          <label class="option-row">
+            <input type="checkbox" name="hx_q2" value="arrhythmia" data-clinical="Known arrhythmia" />
+            <span>A heart rhythm issue (such as SVT, Long QT, or WPW)</span>
+          </label>
+          <label class="option-row">
+            <input type="checkbox" name="hx_q2" value="inflammation" data-clinical="Prior inflammatory heart disease" />
+            <span>Heart inflammation in the past (such as myocarditis or Kawasaki disease)</span>
+          </label>
+          <label class="option-row">
+            <input type="checkbox" name="hx_q2" value="none_unsure" data-clinical="No known prior cardiac diagnosis" />
+            <span>None / Not sure</span>
+          </label>
+        </div>
+
+        <div id="hx-q2b-followup" class="sub-q hidden">
+          <h4 class="q-heading">Q2b. Do you currently see a heart specialist (cardiologist) or take heart medication?</h4>
+          <div class="option-list">
+            <label class="option-row">
+              <input type="radio" name="hx_q2b" value="yes" data-clinical="Active cardiologist care or cardiac medication: yes" />
+              <span>Yes</span>
+            </label>
+            <label class="option-row">
+              <input type="radio" name="hx_q2b" value="no" data-clinical="Active cardiologist care or cardiac medication: no" />
+              <span>No</span>
+            </label>
+            <label class="option-row">
+              <input type="radio" name="hx_q2b" value="not_sure" data-clinical="Active cardiologist care or cardiac medication: not sure" />
+              <span>Not sure</span>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <!-- History Q3 -->
+      <div class="q-card">
+        <h3 class="q-heading">Q3. Have you ever been restricted from sports or gym class by a doctor because of your heart?</h3>
+        <div class="option-list">
+          <label class="option-row">
+            <input type="radio" name="hx_q3" value="yes" data-clinical="Prior sports restriction (cardiac)" />
+            <span>Yes</span>
+          </label>
+          <label class="option-row">
+            <input type="radio" name="hx_q3" value="no" data-clinical="No prior cardiac sports restriction" />
+            <span>No</span>
+          </label>
+          <label class="option-row">
+            <input type="radio" name="hx_q3" value="not_sure" data-clinical="Prior cardiac sports restriction: not sure" />
+            <span>Not sure</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- History Q4 & Family History Q5–Q7 -->
+      <div class="q-card">
+        <h3 class="q-heading">Q4. Do you have information about your biological family's health history?</h3>
+        <div class="option-list">
+          <label class="option-row">
+            <input type="radio" name="hx_q4" value="yes_most" data-clinical="Family cardiac history available: knows most details" />
+            <span>Yes, I know most of it (continue to Q5)</span>
+          </label>
+          <label class="option-row">
+            <input type="radio" name="hx_q4" value="partially" data-clinical="Family cardiac history available: partial details" />
+            <span>Partially — I know some details (continue to Q5)</span>
+          </label>
+          <label class="option-row">
+            <input type="radio" name="hx_q4" value="no" data-clinical="Family cardiac history unknown / unavailable (skip rest of section)" />
+            <span>No — adopted, out of contact, or not sure</span>
+          </label>
+        </div>
+
+        <div id="family-history-questions" class="sub-q hidden">
+          <!-- Q5 & Q5b -->
+          <div class="sub-q">
+            <h4 class="q-heading">Q5. Has a biological relative ever died suddenly and unexpectedly from a heart problem or from an unexplained drowning or single-car crash, especially under age 50?</h4>
+            <div class="option-list">
+              <label class="option-row">
+                <input type="radio" name="hx_q5" value="first_degree" data-clinical="[RED FLAG] Sudden unexplained death" />
+                <span>Yes — a parent or sibling</span>
+              </label>
+              <label class="option-row">
+                <input type="radio" name="hx_q5" value="extended" data-clinical="[FLAG] Sudden death" />
+                <span>Yes — a grandparent, aunt, uncle, or cousin (extended relative)</span>
+              </label>
+              <label class="option-row">
+                <input type="radio" name="hx_q5" value="no" data-clinical="No reported sudden unexplained relative death" />
+                <span>No</span>
+              </label>
+              <label class="option-row">
+                <input type="radio" name="hx_q5" value="not_sure" data-clinical="Sudden unexplained relative death: not sure" />
+                <span>Not sure</span>
+              </label>
+            </div>
+
+            <div id="hx-q5b-followup" class="sub-q hidden">
+              <label for="hx_q5b" data-clinical="Approximate age at sudden relative death">
+                Q5b. Roughly what age were they (if known or answer not sure)?
+              </label><br />
+              <input type="text" id="hx_q5b" name="hx_q5b" placeholder="e.g., 38 or Not sure" />
+            </div>
+          </div>
+
+          <!-- Q6 & Q6b -->
+          <div class="sub-q">
+            <h4 class="q-heading">Q6. Has a biological relative been diagnosed with an inherited heart muscle or heart-rhythm condition? (Select all that apply)</h4>
+            <div class="option-list">
+              <label class="option-row">
+                <input type="checkbox" name="hx_q6" value="cardiomyopathy" data-clinical="Family history: cardiomyopathy (HCM/ARVC)" />
+                <span>Thickened or enlarged heart muscle (e.g., hypertrophic cardiomyopathy or arrhythmogenic cardiomyopathy)</span>
+              </label>
+              <label class="option-row">
+                <input type="checkbox" name="hx_q6" value="channelopathy_wpw" data-clinical="Family history: inherited rhythm/electrical disorder (Long QT, Brugada, WPW)" />
+                <span>Electrical / rhythm condition (e.g., Long QT syndrome, Brugada syndrome, or Wolff-Parkinson-White)</span>
+              </label>
+              <label class="option-row">
+                <input type="checkbox" name="hx_q6" value="aortic_connective" data-clinical="Family history: aortic aneurysm or connective tissue disorder (e.g., Marfan)" />
+                <span>Aortic aneurysm or connective tissue condition affecting the heart (e.g., Marfan syndrome)</span>
+              </label>
+              <label class="option-row">
+                <input type="checkbox" name="hx_q6" value="none" data-clinical="No reported inherited cardiomyopathy or rhythm disorder in family" />
+                <span>None of these</span>
+              </label>
+              <label class="option-row">
+                <input type="checkbox" name="hx_q6" value="not_sure" data-clinical="Family history of inherited heart/rhythm condition: not sure" />
+                <span>Not sure</span>
+              </label>
+            </div>
+
+            <div id="hx-q6b-followup" class="sub-q hidden">
+              <h4 class="q-heading">Q6b. Which relative(s)? (Select all that apply)</h4>
+              <div class="option-list">
+                <label class="option-row">
+                  <input type="checkbox" name="hx_q6b" value="parent" data-clinical="Affected relative (Q6): parent" />
+                  <span>Parent</span>
+                </label>
+                <label class="option-row">
+                  <input type="checkbox" name="hx_q6b" value="sibling" data-clinical="Affected relative (Q6): sibling" />
+                  <span>Sibling</span>
+                </label>
+                <label class="option-row">
+                  <input type="checkbox" name="hx_q6b" value="grandparent" data-clinical="Affected relative (Q6): grandparent" />
+                  <span>Grandparent</span>
+                </label>
+                <label class="option-row">
+                  <input type="checkbox" name="hx_q6b" value="aunt_uncle" data-clinical="Affected relative (Q6): aunt/uncle" />
+                  <span>Aunt/Uncle</span>
+                </label>
+                <label class="option-row">
+                  <input type="checkbox" name="hx_q6b" value="cousin" data-clinical="Affected relative (Q6): cousin" />
+                  <span>Cousin</span>
+                </label>
+                <label class="option-row">
+                  <input type="checkbox" name="hx_q6b" value="distant_relative" data-clinical="Affected relative (Q6): distant relative" />
+                  <span>Distant Relative</span>
+                </label>
+                <label class="option-row">
+                  <input type="checkbox" name="hx_q6b" value="not_sure" data-clinical="Affected relative (Q6): not sure" />
+                  <span>Not sure</span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <!-- Q7 & Q7b -->
+          <div class="sub-q">
+            <h4 class="q-heading">Q7. Has a biological relative had any of these before 50? (Select all that apply)</h4>
+            <div class="option-list">
+              <label class="option-row">
+                <input type="checkbox" name="hx_q7" value="cad_mi_before_50" data-clinical="Family history (<50): myocardial infarction, CAD, stent, or bypass" />
+                <span>Heart attack, blocked arteries, or heart stent/bypass surgery</span>
+              </label>
+              <label class="option-row">
+                <input type="checkbox" name="hx_q7" value="pacemaker_icd_before_50" data-clinical="Family history (<50): pacemaker or ICD" />
+                <span>A pacemaker or implanted defibrillator (ICD)</span>
+              </label>
+              <label class="option-row">
+                <input type="checkbox" name="hx_q7" value="syncope_seizure_before_50" data-clinical="Family history (<50): unexplained fainting or heart-related seizures" />
+                <span>Unexplained fainting spells or seizures that turned out to be heart-related</span>
+              </label>
+              <label class="option-row">
+                <input type="checkbox" name="hx_q7" value="hf_transplant_before_50" data-clinical="Family history (<50): heart failure or heart transplant" />
+                <span>Heart failure or a heart transplant</span>
+              </label>
+              <label class="option-row">
+                <input type="checkbox" name="hx_q7" value="none" data-clinical="No reported early-onset (<50) cardiac events in family" />
+                <span>None of these</span>
+              </label>
+              <label class="option-row">
+                <input type="checkbox" name="hx_q7" value="not_sure" data-clinical="Family history (<50) cardiac events: not sure" />
+                <span>Not sure</span>
+              </label>
+            </div>
+
+            <div id="hx-q7b-followup" class="sub-q hidden">
+              <label for="hx_q7b" data-clinical="Relatives and approximate age at diagnosis (<50)">
+                Q7b. Which relative(s) and approximate age at diagnosis (if known or answer not sure)?
+              </label><br />
+              <input type="text" id="hx_q7b" name="hx_q7b" placeholder="e.g., Father, age 44 or Not sure" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 3: AT-HOME STANDING HEART RATE CHECK ==================== -->
+    <section class="section-block" id="section-standing-hr" aria-label="At-Home Standing Heart Rate Check">
+      <h2 class="section-title">At-Home Standing Heart Rate Check</h2>
+      <p>
+        Do you want to try a 5-minute standing heart rate check? This helps doctors see if your heart rate jumps when you stand up. If yes, continue. If not, skip the section.
+      </p>
+
+      <div class="q-card">
+        <div class="option-list" role="radiogroup" aria-label="Participate in standing heart rate check">
+          <label class="option-row">
+            <input type="radio" name="do_standing_test" value="yes" data-clinical="Active orthostatic heart rate check (supine to standing)" />
+            <span>Yes, I want to try the 5-minute standing heart rate check</span>
+          </label>
+          <label class="option-row">
+            <input type="radio" name="do_standing_test" value="no" data-clinical="Orthostatic standing heart rate check skipped by user" />
+            <span>No, skip this section</span>
+          </label>
+        </div>
+      </div>
+
+      <div id="standing-test-content" class="hidden">
+        <div class="callout-box" aria-label="Safety rules">
+          <h3>Safety Rules</h3>
+          <ul>
+            <li data-clinical="Safety precaution: perform near bed, couch, or wall for immediate sitting or lying">
+              Do it next to a bed, couch, or wall so you can sit or lie down right away
+            </li>
+            <li data-clinical="Stop criteria: fainting, severe dizziness, nausea, shortness of breath, or chest pain; notify nearby adult">
+              Stop immediately and lie down if you feel faint, severely dizzy, nauseous, short of breath, or have chest pain, and tell an adult nearby
+            </li>
+            <li data-clinical="Deferral conditions: current fever, dehydration, or caffeine/exercise within prior 2 hours">
+              Skip the test for now if you currently have a fever, are dehydrated, or had caffeine/exercise in the last 2 hours
+            </li>
+          </ul>
+        </div>
+
+        <div class="q-card">
+          <h3 class="q-heading">Q0. How do you want to measure your heart rate?</h3>
+          <div class="option-list" role="radiogroup" aria-label="Measurement method">
+            <label class="option-row">
+              <input type="radio" name="hr_method" value="smartwatch" data-clinical="Heart rate measurement method: wearable smartwatch or fitness tracker" />
+              <span>Smartwatch / fitness tracker</span>
+            </label>
+            <label class="option-row">
+              <input type="radio" name="hr_method" value="pulse_oximeter" data-clinical="Heart rate measurement method: pulse oximeter" />
+              <span>Pulse oximeter (if available)</span>
+            </label>
+            <label class="option-row">
+              <input type="radio" name="hr_method" value="manual_palpation" data-clinical="Heart rate measurement method: manual radial or carotid pulse count (15s x 4)" />
+              <span>Counted manually at wrist/neck (Count the beats for 15 seconds, then multiply by 4 to get beats per minute)</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="q-card">
+          <h3 class="q-heading">Instructions for Test</h3>
+
+          <div class="sub-q">
+            <h4 class="q-heading">Q2. Step 1 — Resting Flat (5 minutes)</h4>
+            <p>"Lie flat on your back, stay still and quiet for 5 minutes (use your phone timer), then measure your heart rate."</p>
+            <label for="hr_supine" data-clinical="Resting supine heart rate (bpm)">Resting (supine) heart rate (bpm)</label><br />
+            <input type="number" id="hr_supine" name="hr_supine" min="25" max="260" step="1" placeholder="bpm" data-clinical="Supine baseline HR (bpm)" />
+          </div>
+
+          <div class="sub-q">
+            <h4 class="q-heading">Q3. Step 2 — Standing (1 minute)</h4>
+            <p>"Stand up calmly and stay still next to your bed/couch (don't lock your knees or walk around). Measure your heart rate after 1 minute."</p>
+            <label for="hr_stand_1m" data-clinical="Standing heart rate at 1 minute (bpm)">Standing HR at 1 min (bpm)</label><br />
+            <input type="number" id="hr_stand_1m" name="hr_stand_1m" min="25" max="260" step="1" placeholder="bpm" data-clinical="Standing HR at 1 min (bpm)" />
+          </div>
+
+          <div class="sub-q">
+            <h4 class="q-heading">Q4. Step 3 — Standing (3 minutes)</h4>
+            <p>"Keep standing calmly. Measure your heart rate again at 3 minutes."</p>
+            <label for="hr_stand_3m" data-clinical="Standing heart rate at 3 minutes (bpm)">Standing HR at 3 min (bpm)</label><br />
+            <input type="number" id="hr_stand_3m" name="hr_stand_3m" min="25" max="260" step="1" placeholder="bpm" data-clinical="Standing HR at 3 min (bpm)" />
+          </div>
+
+          <div class="sub-q">
+            <h4 class="q-heading">Q5. Step 4 — Standing (5 minutes)</h4>
+            <p>"Measure your heart rate one last time at 5 minutes, then sit back down."</p>
+            <label for="hr_stand_5m" data-clinical="Standing heart rate at 5 minutes (bpm)">Standing HR at 5 min (bpm)</label><br />
+            <input type="number" id="hr_stand_5m" name="hr_stand_5m" min="25" max="260" step="1" placeholder="bpm" data-clinical="Standing HR at 5 min (bpm)" />
+          </div>
+        </div>
+
+        <div class="q-card">
+          <h3 class="q-heading">Q6. Did you notice any symptoms while standing? (Select all that apply)</h3>
+          <div class="option-list">
+            <label class="option-row">
+              <input type="checkbox" name="standing_symptoms" value="lightheadedness_dizziness" data-clinical="Orthostatic symptom: lightheadedness or dizziness" />
+              <span>Lightheadedness / dizziness</span>
+            </label>
+            <label class="option-row">
+              <input type="checkbox" name="standing_symptoms" value="vision_dimming" data-clinical="Orthostatic symptom: visual dimming or graying out" />
+              <span>Vision dimming or graying out</span>
+            </label>
+            <label class="option-row">
+              <input type="checkbox" name="standing_symptoms" value="shakiness_sweating_nausea" data-clinical="Orthostatic symptom: shakiness, sweating, or nausea" />
+              <span>Shakiness, sweating, or nausea</span>
+            </label>
+            <label class="option-row">
+              <input type="checkbox" name="standing_symptoms" value="heart_pounding_racing" data-clinical="Orthostatic symptom: palpitations or tachycardia while standing" />
+              <span>Heart pounding or racing</span>
+            </label>
+            <label class="option-row">
+              <input type="checkbox" name="standing_symptoms" value="sat_lied_down_early" data-clinical="Orthostatic intolerance: early termination of standing due to symptoms" />
+              <span>Had to sit/lie down early because of symptoms</span>
+            </label>
+            <label class="option-row">
+              <input type="checkbox" name="standing_symptoms" value="no_symptoms" data-clinical="No orthostatic symptoms reported during standing check" />
+              <span>No symptoms at all</span>
+            </label>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VISIT SUMMARY ==================== -->
+    <section class="summary-section" id="visit-summary" aria-live="polite">
+      <h2 class="section-title">Visit Summary</h2>
+      <div id="summary-content">Complete any items above to build your visit summary.</div>
+      <div class="no-print">
+        <button type="button" id="print-summary-bottom-btn">Print / Save Summary</button>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      const app = document.getElementById('visit-prep-app');
+      const summaryContent = document.getElementById('summary-content');
+
+      // Exclusive "none" checkbox helper
+      function enforceExclusiveNone(checkboxes, noneValues) {
+        checkboxes.forEach((cb) => {
+          cb.addEventListener('change', () => {
+            const isNone = noneValues.includes(cb.value);
+            if (isNone && cb.checked) {
+              checkboxes.forEach((other) => {
+                if (other !== cb) other.checked = false;
+              });
+            } else if (!isNone && cb.checked) {
+              checkboxes.forEach((other) => {
+                if (noneValues.includes(other.value)) other.checked = false;
+              });
+            }
+            updateUI();
+          });
+        });
+      }
+
+      const epQ1Boxes = Array.from(document.querySelectorAll('input[name="ep_q1"]'));
+      const epQ7Boxes = Array.from(document.querySelectorAll('input[name="ep_q7"]'));
+      const epQ10Boxes = Array.from(document.querySelectorAll('input[name="ep_q10"]'));
+      const epQ13Boxes = Array.from(document.querySelectorAll('input[name="ep_q13"]'));
+      const epQ15Boxes = Array.from(document.querySelectorAll('input[name="ep_q15"]'));
+
+      const hxQ1Boxes = Array.from(document.querySelectorAll('input[name="hx_q1"]'));
+      const hxQ2Boxes = Array.from(document.querySelectorAll('input[name="hx_q2"]'));
+      const hxQ6Boxes = Array.from(document.querySelectorAll('input[name="hx_q6"]'));
+      const hxQ6bBoxes = Array.from(document.querySelectorAll('input[name="hx_q6b"]'));
+      const hxQ7Boxes = Array.from(document.querySelectorAll('input[name="hx_q7"]'));
+      const standingSymBoxes = Array.from(document.querySelectorAll('input[name="standing_symptoms"]'));
+
+      enforceExclusiveNone(epQ10Boxes, ['none']);
+      enforceExclusiveNone(epQ13Boxes, ['none']);
+      enforceExclusiveNone(epQ15Boxes, ['none']);
+      enforceExclusiveNone(hxQ1Boxes, ['none']);
+      enforceExclusiveNone(hxQ2Boxes, ['none_unsure']);
+      enforceExclusiveNone(hxQ6Boxes, ['none', 'not_sure']);
+      enforceExclusiveNone(hxQ6bBoxes, ['not_sure']);
+      enforceExclusiveNone(hxQ7Boxes, ['none', 'not_sure']);
+      enforceExclusiveNone(standingSymBoxes, ['no_symptoms']);
+
+      function getCheckedItems(selector) {
+        return Array.from(document.querySelectorAll(selector + ':checked')).map((el) => ({
+          value: el.value,
+          label: el.closest('label')?.querySelector('span')?.textContent?.trim() || el.value,
+          clinical: el.dataset.clinical || ''
+        }));
+      }
+
+      function getRadioItem(name) {
+        const el = document.querySelector(`input[name="${name}"]:checked`);
+        if (!el) return null;
+        return {
+          value: el.value,
+          label: el.closest('label')?.querySelector('span')?.textContent?.trim() || el.value,
+          clinical: el.dataset.clinical || ''
+        };
+      }
+
+      function toPosNum(val) {
+        if (val === '' || val === null || val === undefined) return null;
+        const n = Number(val);
+        return Number.isFinite(n) && n > 0 ? n : null;
+      }
+
+      function updateUI() {
+        // Section 1 conditional visibility
+        const q1Checked = getCheckedItems('input[name="ep_q1"]');
+        const q1Values = q1Checked.map((x) => x.value);
+        const showRhythmFollowup =
+          q1Values.includes('fast') || q1Values.includes('pounding') || q1Values.includes('irregular');
+        document.getElementById('q1-rhythm-followup').classList.toggle('hidden', !showRhythmFollowup);
+
+        const q7Checked = getCheckedItems('input[name="ep_q7"]');
+        const showQ7Other = showRhythmFollowup && q7Checked.some((x) => x.value === 'other');
+        document.getElementById('ep-q7-other-wrap').classList.toggle('hidden', !showQ7Other);
+
+        const q8Radio = getRadioItem('ep_q8');
+        const showQ8b = Boolean(q8Radio && q8Radio.value !== 'lying_flat' && q8Radio.value !== 'sitting_quietly');
+        document.getElementById('q8b-followup').classList.toggle('hidden', !showQ8b);
+
+        const q10Checked = getCheckedItems('input[name="ep_q10"]');
+        const showRedFlag = q10Checked.some((x) =>
+          ['passed_out', 'chest_pressure', 'severe_sob'].includes(x.value)
+        );
+        document.getElementById('ep-redflag-callout').classList.toggle('hidden', !showRedFlag);
+
+        const q13Checked = getCheckedItems('input[name="ep_q13"]');
+        const showQ13b = q13Checked.some((x) => x.value !== 'none');
+        document.getElementById('q13b-followup').classList.toggle('hidden', !showQ13b);
+
+        const q15Checked = getCheckedItems('input[name="ep_q15"]');
+        const showQ15b = q15Checked.some((x) => x.value !== 'none');
+        document.getElementById('q15b-followup').classList.toggle('hidden', !showQ15b);
+
+        const q16Radio = getRadioItem('ep_q16');
+        document.getElementById('ep2-note-box').classList.toggle('hidden', !(q16Radio && q16Radio.value === 'yes_ep2'));
+
+        // Section 2 conditional visibility
+        const hxQ2Checked = getCheckedItems('input[name="hx_q2"]');
+        const showHxQ2b = hxQ2Checked.some((x) => x.value !== 'none_unsure');
+        document.getElementById('hx-q2b-followup').classList.toggle('hidden', !showHxQ2b);
+
+        const hxQ4Radio = getRadioItem('hx_q4');
+        const showFamilyHx = Boolean(hxQ4Radio && (hxQ4Radio.value === 'yes_most' || hxQ4Radio.value === 'partially'));
+        document.getElementById('family-history-questions').classList.toggle('hidden', !showFamilyHx);
+
+        const hxQ5Radio = getRadioItem('hx_q5');
+        const showHxQ5b = showFamilyHx && Boolean(hxQ5Radio && (hxQ5Radio.value === 'first_degree' || hxQ5Radio.value === 'extended'));
+        document.getElementById('hx-q5b-followup').classList.toggle('hidden', !showHxQ5b);
+
+        const hxQ6Checked = getCheckedItems('input[name="hx_q6"]');
+        const showHxQ6b = showFamilyHx && hxQ6Checked.some((x) => !['none', 'not_sure'].includes(x.value));
+        document.getElementById('hx-q6b-followup').classList.toggle('hidden', !showHxQ6b);
+
+        const hxQ7Checked = getCheckedItems('input[name="hx_q7"]');
+        const showHxQ7b = showFamilyHx && hxQ7Checked.some((x) => !['none', 'not_sure'].includes(x.value));
+        document.getElementById('hx-q7b-followup').classList.toggle('hidden', !showHxQ7b);
+
+        // Section 3 visibility & calculations
+        const standingChoice = getRadioItem('do_standing_test');
+        const showStandingBody = Boolean(standingChoice && standingChoice.value === 'yes');
+        document.getElementById('standing-test-content').classList.toggle('hidden', !showStandingBody);
+
+        const supine = toPosNum(document.getElementById('hr_supine').value);
+        const stand1m = toPosNum(document.getElementById('hr_stand_1m').value);
+        const stand3m = toPosNum(document.getElementById('hr_stand_3m').value);
+        const stand5m = toPosNum(document.getElementById('hr_stand_5m').value);
+        const standVals = [stand1m, stand3m, stand5m].filter((v) => v !== null);
+        const maxStandingHr = standVals.length > 0 ? Math.max(...standVals) : null;
+        const maxDeltaBpm = supine !== null && maxStandingHr !== null ? maxStandingHr - supine : null;
+
+        const standingData = {
+          participation: standingChoice,
+          skipped: standingChoice ? standingChoice.value === 'no' : false,
+          method: showStandingBody ? getRadioItem('hr_method') : null,
+          readings: showStandingBody ? { supine, stand1m, stand3m, stand5m } : { supine: null, stand1m: null, stand3m: null, stand5m: null },
+          maxStandingHr: showStandingBody ? maxStandingHr : null,
+          maxDeltaBpm: showStandingBody ? maxDeltaBpm : null,
+          symptoms: showStandingBody ? getCheckedItems('input[name="standing_symptoms"]') : []
+        };
+
+        window.YouthHeartVisitPrep = window.YouthHeartVisitPrep || {};
+        window.YouthHeartVisitPrep.standingCheck = standingData;
+
+        // Build readable visit summary
+        const parts = [];
+
+        if (showRedFlag) {
+          parts.push(
+            `<div class="summary-item"><strong>Care Alert:</strong> Red-flag symptom selected (fainting, chest pressure, or severe shortness of breath). Seek prompt medical care or urgent/emergency help if symptoms are happening right now.</div>`
+          );
+        }
+
+        const epNotes = [];
+        if (q1Checked.length) epNotes.push(`Main feeling: ${q1Checked.map((i) => i.label).join(', ')}`);
+        const epQ2Val = document.getElementById('ep_q2').value.trim();
+        if (epQ2Val) epNotes.push(`When: ${epQ2Val}`);
+        const epQ3 = getRadioItem('ep_q3');
+        if (epQ3) epNotes.push(`Duration: ${epQ3.label}`);
+        const epQ4 = getRadioItem('ep_q4');
+        if (epQ4) epNotes.push(`Frequency: ${epQ4.label}`);
+        if (showRhythmFollowup) {
+          const epQ5 = getRadioItem('ep_q5');
+          const epQ6 = getRadioItem('ep_q6');
+          if (epQ5) epNotes.push(`Start: ${epQ5.label}`);
+          if (epQ6) epNotes.push(`Stop: ${epQ6.label}`);
+          if (q7Checked.length) {
+            const otherTxt = document.getElementById('ep_q7_other_text').value.trim();
+            const q7Labels = q7Checked.map((i) =>
+              i.value === 'other' && otherTxt ? `Other (${otherTxt})` : i.label
+            );
+            epNotes.push(`What helped: ${q7Labels.join(', ')}`);
+          }
+        }
+        if (q8Radio) {
+          let q8Str = `Activity right before: ${q8Radio.label}`;
+          if (showQ8b) {
+            const epQ8b = getRadioItem('ep_q8b');
+            if (epQ8b) q8Str += ` (Better quickly lying/sitting: ${epQ8b.label})`;
+          }
+          epNotes.push(q8Str);
+        }
+        const epQ9 = getRadioItem('ep_q9');
+        if (epQ9) epNotes.push(`Stress/emotion right before: ${epQ9.label}`);
+        if (q10Checked.length) epNotes.push(`During episode: ${q10Checked.map((i) => i.label).join(', ')}`);
+        const epQ11 = getRadioItem('ep_q11');
+        if (epQ11) epNotes.push(`Sleep night before: ${epQ11.label}`);
+        const epQ12 = getRadioItem('ep_q12');
+        if (epQ12) epNotes.push(`Fluids that day: ${epQ12.label}`);
+        if (q13Checked.length) {
+          let q13Str = `Within 6 hours before: ${q13Checked.map((i) => i.label).join(', ')}`;
+          if (showQ13b) {
+            const srv = getRadioItem('ep_q13b_servings');
+            const note = document.getElementById('ep_q13b_note').value.trim();
+            const extra = [srv ? srv.label : '', note].filter(Boolean).join('; ');
+            if (extra) q13Str += ` (${extra})`;
+          }
+          epNotes.push(q13Str);
+        }
+        const epQ14 = getRadioItem('ep_q14');
+        if (epQ14) epNotes.push(`Sick in past 2 weeks: ${epQ14.label}`);
+        if (q15Checked.length) {
+          let q15Str = `Medications/supplements (<24h): ${q15Checked.map((i) => i.label).join(', ')}`;
+          if (showQ15b) {
+            const reg = getRadioItem('ep_q15b');
+            if (reg) q15Str += ` (${reg.label})`;
+          }
+          epNotes.push(q15Str);
+        }
+        const ep2Note = document.getElementById('ep2_summary_note').value.trim();
+        if (q16Radio && q16Radio.value === 'yes_ep2' && ep2Note) {
+          epNotes.push(`Second episode note: ${ep2Note}`);
+        }
+
+        if (epNotes.length) {
+          parts.push(`<div class="summary-item"><strong>Recent Episode Log:</strong> ${epNotes.join(' • ')}</div>`);
+        }
+
+        const hxNotes = [];
+        if (hxQ1Boxes.some((b) => b.checked)) {
+          hxNotes.push(`Prior symptoms: ${getCheckedItems('input[name="hx_q1"]').map((i) => i.label).join(', ')}`);
+        }
+        if (hxQ2Boxes.some((b) => b.checked)) {
+          let q2Str = `Prior diagnosis: ${getCheckedItems('input[name="hx_q2"]').map((i) => i.label).join(', ')}`;
+          if (showHxQ2b) {
+            const q2b = getRadioItem('hx_q2b');
+            if (q2b) q2Str += ` (Cardiologist/meds: ${q2b.label})`;
+          }
+          hxNotes.push(q2Str);
+        }
+        const hxQ3 = getRadioItem('hx_q3');
+        if (hxQ3) hxNotes.push(`Sports/gym restriction: ${hxQ3.label}`);
+        if (hxQ4Radio) {
+          hxNotes.push(`Family history info: ${hxQ4Radio.label}`);
+          if (showFamilyHx) {
+            if (hxQ5Radio) {
+              let q5Str = `Sudden unexplained relative death: ${hxQ5Radio.label}`;
+              const age5b = document.getElementById('hx_q5b').value.trim();
+              if (showHxQ5b && age5b) q5Str += ` (Approx. age: ${age5b})`;
+              hxNotes.push(q5Str);
+            }
+            if (hxQ6Boxes.some((b) => b.checked)) {
+              let q6Str = `Inherited heart/rhythm condition in family: ${getCheckedItems('input[name="hx_q6"]').map((i) => i.label).join(', ')}`;
+              const rels6b = getCheckedItems('input[name="hx_q6b"]');
+              if (showHxQ6b && rels6b.length) q6Str += ` (Relatives: ${rels6b.map((r) => r.label).join(', ')})`;
+              hxNotes.push(q6Str);
+            }
+            if (hxQ7Boxes.some((b) => b.checked)) {
+              let q7Str = `Family cardiac events before age 50: ${getCheckedItems('input[name="hx_q7"]').map((i) => i.label).join(', ')}`;
+              const age7b = document.getElementById('hx_q7b').value.trim();
+              if (showHxQ7b && age7b) q7Str += ` (Details: ${age7b})`;
+              hxNotes.push(q7Str);
+            }
+          }
+        }
+
+        if (hxNotes.length) {
+          parts.push(`<div class="summary-item"><strong>Personal &amp; Family Heart History:</strong> ${hxNotes.join(' • ')}</div>`);
+        }
+
+        if (standingChoice) {
+          if (standingChoice.value === 'no') {
+            parts.push(`<div class="summary-item"><strong>At-Home Standing Heart Rate Check:</strong> Skipped</div>`);
+          } else {
+            const stNotes = [];
+            if (standingData.method) stNotes.push(`Method: ${standingData.method.label}`);
+            stNotes.push(
+              `HR readings — Supine: ${supine !== null ? supine + ' bpm' : '—'}, 1 min: ${stand1m !== null ? stand1m + ' bpm' : '—'}, 3 min: ${stand3m !== null ? stand3m + ' bpm' : '—'}, 5 min: ${stand5m !== null ? stand5m + ' bpm' : '—'}`
+            );
+            if (maxDeltaBpm !== null) {
+              stNotes.push(`Max jump vs. supine: ${maxDeltaBpm >= 0 ? '+' : ''}${maxDeltaBpm} bpm`);
+            }
+            if (standingData.symptoms.length) {
+              stNotes.push(`Standing symptoms: ${standingData.symptoms.map((s) => s.label).join(', ')}`);
+            }
+            parts.push(`<div class="summary-item"><strong>At-Home Standing Heart Rate Check:</strong> ${stNotes.join(' • ')}</div>`);
+          }
+        }
+
+        summaryContent.innerHTML = parts.length
+          ? parts.join('')
+          : 'Complete any items above to build your visit summary.';
+      }
+
+      app.addEventListener('change', updateUI);
+      app.addEventListener('input', updateUI);
+
+      function triggerPrint() {
+        window.print();
+      }
+
+      document.getElementById('print-summary-btn').addEventListener('click', triggerPrint);
+      document.getElementById('print-summary-bottom-btn').addEventListener('click', triggerPrint);
+
+      document.getElementById('reset-all-btn').addEventListener('click', () => {
+        app.querySelectorAll('input[type="radio"], input[type="checkbox"]').forEach((el) => {
+          el.checked = false;
+        });
+        app.querySelectorAll('input[type="text"], input[type="number"]').forEach((el) => {
+          el.value = '';
+        });
+        updateUI();
+      });
+
+      updateUI();
+    })();
+  </script>
+</body>
+</html>
