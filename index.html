@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Youth Heart Visit Prep — 5-Minute Standing Heart Rate Check</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Alice&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --ink: #000000;
+      --paper: #ffffff;
+      --border: #000000;
+      --alert-bg: #fff5f5;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 24px;
+      font-family: 'Alice', Georgia, serif;
+      color: var(--ink);
+      background-color: var(--paper);
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    h1, h2, h3, p, label, li {
+      color: var(--ink);
+    }
+
+    .safety-box {
+      border: 2px solid var(--border);
+      background-color: var(--alert-bg);
+      padding: 16px 20px;
+      margin: 16px 0 24px;
+    }
+
+    .safety-box h2 {
+      margin-top: 0;
+      font-size: 1.15rem;
+    }
+
+    .safety-box ul {
+      margin: 8px 0 0;
+      padding-left: 20px;
+    }
+
+    .question-block {
+      border: 1px solid var(--border);
+      padding: 16px 20px;
+      margin-bottom: 18px;
+      background-color: var(--paper);
+    }
+
+    .step-card {
+      border-top: 1px solid var(--border);
+      padding-top: 14px;
+      margin-top: 14px;
+    }
+
+    .step-card:first-of-type {
+      border-top: none;
+      padding-top: 0;
+      margin-top: 0;
+    }
+
+    .option-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .option-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      cursor: pointer;
+    }
+
+    input[type="number"] {
+      font-family: 'Alice', Georgia, serif;
+      color: var(--ink);
+      background-color: var(--paper);
+      border: 1px solid var(--border);
+      padding: 6px 10px;
+      width: 140px;
+      font-size: 1rem;
+      margin-top: 6px;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .summary-box {
+      border: 2px solid var(--border);
+      padding: 18px 20px;
+      margin-top: 24px;
+    }
+
+    button {
+      font-family: 'Alice', Georgia, serif;
+      color: var(--ink);
+      background-color: var(--paper);
+      border: 2px solid var(--border);
+      padding: 8px 14px;
+      font-size: 1rem;
+      cursor: pointer;
+      margin-right: 10px;
+      margin-top: 10px;
+    }
+
+    button:hover {
+      text-decoration: underline;
+    }
+
+    @media print {
+      body {
+        padding: 0;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .question-block, .summary-box, .safety-box {
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="container" id="standing-hr-section">
+    <h1>5-Minute standing heart rate check</h1>
+    <p>
+      Do you want to try a 5-minute standing heart rate check? This helps doctors see if your heart rate jumps when you stand up. If yes, continue. If not, skip the section.
+    </p>
+
+    <div class="question-block">
+      <div class="option-list" role="radiogroup" aria-label="Participate in standing heart rate check">
+        <label class="option-item">
+          <input
+            type="radio"
+            name="do_standing_test"
+            value="yes"
+            data-clinical="Active orthostatic heart rate check (supine to standing)"
+          />
+          <span>Yes, I want to do the 5-minute standing heart rate check</span>
+        </label>
+        <label class="option-item">
+          <input
+            type="radio"
+            name="do_standing_test"
+            value="no"
+            data-clinical="Orthostatic standing heart rate check skipped by user"
+          />
+          <span>No, skip this section</span>
+        </label>
+      </div>
+    </div>
+
+    <div id="standing-test-content" class="hidden">
+      <section class="safety-box" aria-label="Safety rules">
+        <h2>Safety rules</h2>
+        <ul>
+          <li data-clinical="Safety precaution: perform near bed, couch, or wall for immediate sitting or lying">
+            Do it next to a bed, couch, or wall so you can sit or lie down right away
+          </li>
+          <li data-clinical="Stop criteria: fainting, severe dizziness, nausea, shortness of breath, or chest pain; notify nearby adult">
+            Stop immediately and lie down if you feel faint, severely dizzy, nauseous, short of breath, or have chest pain, and tell an adult nearby
+          </li>
+          <li data-clinical="Deferral conditions: current fever, dehydration, or caffeine/exercise within prior 2 hours">
+            Skip the test for now if you currently have a fever, are dehydrated, or had caffeine/exercise in the last 2 hours
+          </li>
+        </ul>
+      </section>
+
+      <section class="question-block" id="q0-block">
+        <h2>Q0. How do you want to measure your heart rate?</h2>
+        <div class="option-list" role="radiogroup" aria-label="Measurement method">
+          <label class="option-item">
+            <input
+              type="radio"
+              name="hr_method"
+              value="smartwatch"
+              data-clinical="Heart rate measurement method: wearable smartwatch or fitness tracker"
+            />
+            <span>Smartwatch / fitness tracker</span>
+          </label>
+          <label class="option-item">
+            <input
+              type="radio"
+              name="hr_method"
+              value="pulse_oximeter"
+              data-clinical="Heart rate measurement method: pulse oximeter"
+            />
+            <span>Pulse oximeter (if available)</span>
+          </label>
+          <label class="option-item">
+            <input
+              type="radio"
+              name="hr_method"
+              value="manual_palpation"
+              data-clinical="Heart rate measurement method: manual radial or carotid pulse count (15s x 4)"
+            />
+            <span>Counted manually at wrist/neck (Count the beats for 15 seconds, then multiply by 4 to get beats per minute)</span>
+          </label>
+        </div>
+      </section>
+
+      <section class="question-block" id="steps-block">
+        <h2>Instructions for test</h2>
+
+        <div class="step-card">
+          <h3>Q2. Step 1: Resting flat (5 minutes)</h3>
+          <p>
+            "Lie flat on your back, stay still and quiet for 5 minutes (use your phone timer), then measure your heart rate."
+          </p>
+          <label for="hr_supine" data-clinical="Resting supine heart rate (bpm)">
+            Resting (supine) heart rate (bpm)
+          </label><br />
+          <input
+            type="number"
+            id="hr_supine"
+            name="hr_supine"
+            min="25"
+            max="260"
+            step="1"
+            placeholder="bpm"
+            data-clinical="Supine baseline HR (bpm)"
+          />
+        </div>
+
+        <div class="step-card">
+          <h3>Q3. Step 2: Standing (1 minute)</h3>
+          <p>
+            "Stand up calmly and stay still next to your bed/couch (don't lock your knees or walk around). Measure your heart rate after 1 minute."
+          </p>
+          <label for="hr_stand_1m" data-clinical="Standing heart rate at 1 minute (bpm)">
+            Standing HR at 1 min (bpm)
+          </label><br />
+          <input
+            type="number"
+            id="hr_stand_1m"
+            name="hr_stand_1m"
+            min="25"
+            max="260"
+            step="1"
+            placeholder="bpm"
+            data-clinical="Standing HR at 1 min (bpm)"
+          />
+        </div>
+
+        <div class="step-card">
+          <h3>Q4. Step 3: Standing (3 minutes)</h3>
+          <p>
+            "Keep standing calmly. Measure your heart rate again at 3 minutes."
+          </p>
+          <label for="hr_stand_3m" data-clinical="Standing heart rate at 3 minutes (bpm)">
+            Standing HR at 3 min (bpm)
+          </label><br />
+          <input
+            type="number"
+            id="hr_stand_3m"
+            name="hr_stand_3m"
+            min="25"
+            max="260"
+            step="1"
+            placeholder="bpm"
+            data-clinical="Standing HR at 3 min (bpm)"
+          />
+        </div>
+
+        <div class="step-card">
+          <h3>Q5. Step 4: Standing (5 minutes)</h3>
+          <p>
+            "Measure your heart rate one last time at 5 minutes, then sit back down."
+          </p>
+          <label for="hr_stand_5m" data-clinical="Standing heart rate at 5 minutes (bpm)">
+            Standing HR at 5 min (bpm)
+          </label><br />
+          <input
+            type="number"
+            id="hr_stand_5m"
+            name="hr_stand_5m"
+            min="25"
+            max="260"
+            step="1"
+            placeholder="bpm"
+            data-clinical="Standing HR at 5 min (bpm)"
+          />
+        </div>
+      </section>
+
+      <section class="question-block" id="q6-block">
+        <h2>Q6. Did you notice any symptoms while standing? (Select all that apply)</h2>
+        <div class="option-list">
+          <label class="option-item">
+            <input
+              type="checkbox"
+              name="standing_symptoms"
+              value="lightheadedness_dizziness"
+              data-clinical="Orthostatic symptom: lightheadedness or dizziness"
+            />
+            <span>Lightheadedness / dizziness</span>
+          </label>
+          <label class="option-item">
+            <input
+              type="checkbox"
+              name="standing_symptoms"
+              value="vision_dimming"
+              data-clinical="Orthostatic symptom: visual dimming or graying out"
+            />
+            <span>Vision dimming or graying out</span>
+          </label>
+          <label class="option-item">
+            <input
+              type="checkbox"
+              name="standing_symptoms"
+              value="shakiness_sweating_nausea"
+              data-clinical="Orthostatic symptom: shakiness, sweating, or nausea"
+            />
+            <span>Shakiness, sweating, or nausea</span>
+          </label>
+          <label class="option-item">
+            <input
+              type="checkbox"
+              name="standing_symptoms"
+              value="heart_pounding_racing"
+              data-clinical="Orthostatic symptom: palpitations or tachycardia while standing"
+            />
+            <span>Heart pounding or racing</span>
+          </label>
+          <label class="option-item">
+            <input
+              type="checkbox"
+              name="standing_symptoms"
+              value="sat_lied_down_early"
+              data-clinical="Orthostatic intolerance: early termination of standing due to symptoms"
+            />
+            <span>Had to sit/lie down early because of symptoms</span>
+          </label>
+          <label class="option-item">
+            <input
+              type="checkbox"
+              name="standing_symptoms"
+              value="no_symptoms"
+              data-clinical="No orthostatic symptoms reported during standing check"
+            />
+            <span>No symptoms at all</span>
+          </label>
+        </div>
+      </section>
+    </div>
+
+    <section class="summary-box" id="standing-summary-preview" aria-live="polite">
+      <h2>Section 3 summary preview</h2>
+      <div id="standing-summary-output">Not completed yet.</div>
+      <div class="no-print">
+        <button type="button" id="clear-standing-btn">Clear section 3</button>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      const section = document.getElementById('standing-hr-section');
+      const testContent = document.getElementById('standing-test-content');
+      const summaryOutput = document.getElementById('standing-summary-output');
+      const clearBtn = document.getElementById('clear-standing-btn');
+
+      const supineInput = document.getElementById('hr_supine');
+      const stand1mInput = document.getElementById('hr_stand_1m');
+      const stand3mInput = document.getElementById('hr_stand_3m');
+      const stand5mInput = document.getElementById('hr_stand_5m');
+      const symptomBoxes = Array.from(document.querySelectorAll('input[name="standing_symptoms"]'));
+      const noSymptomBox = symptomBoxes.find((cb) => cb.value === 'no_symptoms');
+      const clearBtn = document.getElementById('clear-standing-btn');
+
+      function toNum(val) {
+        if (val === '' || val === null || val === undefined) return null;
+        const n = Number(val);
+        return Number.isFinite(n) && n > 0 ? n : null;
+      }
+
+      function getSelectedParticipation() {
+        const checked = document.querySelector('input[name="do_standing_test"]:checked');
+        return checked ? { value: checked.value, clinical: checked.dataset.clinical } : null;
+      }
+
+      function getSelectedMethod() {
+        const checked = document.querySelector('input[name="hr_method"]:checked');
+        if (!checked) return null;
+        const labelText = checked.closest('label')?.querySelector('span')?.textContent?.trim() || checked.value;
+        return { value: checked.value, label: labelText, clinical: checked.dataset.clinical };
+      }
+
+      function getStandingData() {
+        const participation = getSelectedParticipation();
+        if (!participation) {
+          return { participation: null, skipped: false, clinicalSummary: [] };
+        }
+        if (participation.value === 'no') {
+          return {
+            participation,
+            skipped: true,
+            method: null,
+            readings: { supine: null, stand1m: null, stand3m: null, stand5m: null },
+            maxStandingHr: null,
+            maxDeltaBpm: null,
+            symptoms: [],
+            clinicalSummary: [participation.clinical]
+          };
+        }
+
+        const method = getSelectedMethod();
+        const supine = toNum(supineInput.value);
+        const stand1m = toNum(stand1mInput.value);
+        const stand3m = toNum(stand3mInput.value);
+        const stand5m = toNum(stand5mInput.value);
+
+        const standingVals = [stand1m, stand3m, stand5m].filter((v) => v !== null);
+        const maxStandingHr = standingVals.length > 0 ? Math.max(...standingVals) : null;
+        const maxDeltaBpm =
+          supine !== null && maxStandingHr !== null ? maxStandingHr - supine : null;
+
+        const symptoms = symptomBoxes
+          .filter((cb) => cb.checked)
+          .map((cb) => ({
+            value: cb.value,
+            label: cb.closest('label')?.querySelector('span')?.textContent?.trim() || cb.value,
+            clinical: cb.dataset.clinical
+          }));
+
+        const clinicalSummary = [participation.clinical];
+        if (method) clinicalSummary.push(method.clinical);
+        if (supine !== null) clinicalSummary.push(`Supine HR: ${supine} bpm`);
+        if (stand1m !== null) clinicalSummary.push(`1-min standing HR: ${stand1m} bpm`);
+        if (stand3m !== null) clinicalSummary.push(`3-min standing HR: ${stand3m} bpm`);
+        if (stand5m !== null) clinicalSummary.push(`5-min standing HR: ${stand5m} bpm`);
+        if (maxDeltaBpm !== null) {
+          clinicalSummary.push(`Peak standing HR change vs. supine: ${maxDeltaBpm >= 0 ? '+' : ''}${maxDeltaBpm} bpm`);
+        }
+        symptoms.forEach((s) => clinicalSummary.push(s.clinical));
+
+        return {
+          participation,
+          skipped: false,
+          method,
+          readings: { supine, stand1m, stand3m, stand5m },
+          maxStandingHr,
+          maxDeltaBpm,
+          symptoms,
+          clinicalSummary
+        };
+      }
+
+      function renderPreview() {
+        const data = getStandingData();
+        window.YouthHeartVisitPrep = window.YouthHeartVisitPrep || {};
+        window.YouthHeartVisitPrep.standingCheck = data;
+
+        if (!data.participation) {
+          testContent.classList.add('hidden');
+          summaryOutput.textContent = 'Select whether you want to try the 5-minute standing heart rate check.';
+          return;
+        }
+
+        if (data.skipped) {
+          testContent.classList.add('hidden');
+          summaryOutput.innerHTML = '<p>Skipped standing heart rate check.</p>';
+          return;
+        }
+
+        testContent.classList.remove('hidden');
+
+        const { supine, stand1m, stand3m, stand5m } = data.readings;
+        const deltaText =
+          data.maxDeltaBpm !== null
+            ? `${data.maxDeltaBpm >= 0 ? '+' : ''}${data.maxDeltaBpm} bpm (peak standing vs. supine)`
+            : 'Pending readings';
+
+        const symptomText =
+          data.symptoms.length > 0
+            ? data.symptoms.map((s) => s.label).join('; ')
+            : 'None selected';
+
+        summaryOutput.innerHTML = `
+          <p><strong>Method:</strong> ${data.method ? data.method.label : 'Not selected'}</p>
+          <p>
+            <strong>Readings:</strong>
+            Supine: ${supine !== null ? supine + ' bpm' : '—'} |
+            1 min: ${stand1m !== null ? stand1m + ' bpm' : '—'} |
+            3 min: ${stand3m !== null ? stand3m + ' bpm' : '—'} |
+            5 min: ${stand5m !== null ? stand5m + ' bpm' : '—'}
+          </p>
+          <p><strong>Max change from resting:</strong> ${deltaText}</p>
+          <p><strong>Symptoms while standing:</strong> ${symptomText}</p>
+        `;
+      }
+
+      symptomBoxes.forEach((cb) => {
+        cb.addEventListener('change', () => {
+          if (cb.value === 'no_symptoms' && cb.checked) {
+            symptomBoxes.forEach((other) => {
+              if (other.value !== 'no_symptoms') other.checked = false;
+            });
+          } else if (cb.value !== 'no_symptoms' && cb.checked && noSymptomBox) {
+            noSymptomBox.checked = false;
+          }
+          renderPreview();
+        });
+      });
+
+      section.addEventListener('change', renderPreview);
+      section.addEventListener('input', renderPreview);
+
+      clearBtn.addEventListener('click', () => {
+        document.querySelectorAll('input[name="do_standing_test"]').forEach((el) => (el.checked = false));
+        document.querySelectorAll('input[name="hr_method"]').forEach((el) => (el.checked = false));
+        [supineInput, stand1mInput, stand3mInput, stand5mInput].forEach((el) => (el.value = ''));
+        symptomBoxes.forEach((el) => (el.checked = false));
+        renderPreview();
+      });
+
+      renderPreview();
+    })();
+  </script>
+</body>
+</html>
