@@ -186,16 +186,6 @@
       border-top: 1px solid var(--border);
     }
 
-    .summary-item {
-      margin-bottom: 12px;
-      padding-bottom: 10px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .summary-item:last-of-type {
-      border-bottom: none;
-    }
-
     button.action-btn {
       font-family: 'Alice', Georgia, serif;
       color: var(--ink);
@@ -223,21 +213,6 @@
     .hidden {
       display: none !important;
     }
-
-    @media print {
-      body {
-        padding: 0;
-      }
-      .no-print {
-        display: none !important;
-      }
-      .section-block {
-        display: block !important;
-        border: 2px solid var(--border);
-        margin-top: 16px;
-        break-inside: avoid;
-      }
-    }
   </style>
 </head>
 <body>
@@ -247,11 +222,10 @@
       <p>
         Use this guide to organize recent episodes, your personal and family heart history, and an optional 5-minute standing heart rate check to share with a parent, guardian, or healthcare provider.
       </p>
-      <nav class="step-nav no-print" aria-label="Sections">
-        <button type="button" class="step-tab active" data-step="episode">1. Recent Episode Log</button>
-        <button type="button" class="step-tab" data-step="history">2. Personal &amp; Family Heart History</button>
-        <button type="button" class="step-tab" data-step="standing">3. At-Home Standing Heart Rate Check</button>
-        <button type="button" class="step-tab" data-step="summary">4. Visit Summary</button>
+      <nav class="step-nav" aria-label="Sections">
+        <button type="button" class="step-tab active" data-step="episode">Recent Episode Log</button>
+        <button type="button" class="step-tab" data-step="history">Personal &amp; Family Heart History</button>
+        <button type="button" class="step-tab" data-step="standing">At-Home Standing Heart Rate Check</button>
       </nav>
     </header>
 
@@ -267,9 +241,9 @@
       <p id="current-episode-indicator"><strong>Currently entering: Episode <span id="active-episode-number">1</span></strong></p>
 
       <div id="episode-form-fields">
-        <!-- Q1 -->
+        <!-- Main feeling -->
         <div class="q-card">
-          <h3 class="q-heading">Q1. What was the main thing you noticed in your chest or heart? (Select all that apply)</h3>
+          <h3 class="q-heading">What was the main thing you noticed in your chest or heart? (Select all that apply)</h3>
           <div class="option-list">
             <label class="option-row">
               <input type="checkbox" name="ep_q1" value="fast" data-clinical="Tachycardia / rapid palpitations" />
@@ -299,14 +273,15 @@
               <input type="checkbox" name="ep_q1" value="dizzy_only" data-clinical="Isolated dizziness or presyncope" />
               <span>Felt dizzy, faint, or off-balance without noticing my heart</span>
             </label>
+            <label class="option-row">
+              <input type="checkbox" name="ep_q1" value="unsure" data-clinical="Primary symptom uncertain" />
+              <span>Unsure / do not know</span>
+            </label>
           </div>
 
-          <!-- Q5, Q6, Q7 if Q1 has racing, pounding, or fluttering -->
           <div id="q1-rhythm-followup" class="sub-q hidden">
-            <p><strong>Follow-up for racing, pounding, or fluttering (onset &amp; offset pattern):</strong></p>
-
             <div class="sub-q">
-              <h4 class="q-heading">Q5. How did it START?</h4>
+              <h4 class="q-heading">How did it start?</h4>
               <div class="option-list">
                 <label class="option-row">
                   <input type="radio" name="ep_q5" value="sudden" data-clinical="Abrupt onset" />
@@ -318,13 +293,13 @@
                 </label>
                 <label class="option-row">
                   <input type="radio" name="ep_q5" value="unclear" data-clinical="Unclear onset" />
-                  <span>Not sure / noticed it after it already started</span>
+                  <span>Unsure / do not know</span>
                 </label>
               </div>
             </div>
 
             <div class="sub-q">
-              <h4 class="q-heading">Q6. How did it STOP?</h4>
+              <h4 class="q-heading">How did it stop?</h4>
               <div class="option-list">
                 <label class="option-row">
                   <input type="radio" name="ep_q6" value="abrupt" data-clinical="Abrupt offset" />
@@ -340,13 +315,13 @@
                 </label>
                 <label class="option-row">
                   <input type="radio" name="ep_q6" value="unclear" data-clinical="Unclear offset" />
-                  <span>Not sure</span>
+                  <span>Unsure / do not know</span>
                 </label>
               </div>
             </div>
 
             <div class="sub-q">
-              <h4 class="q-heading">Q7. Did anything specific help it stop?</h4>
+              <h4 class="q-heading">Did anything specific help it stop? (Select all that apply)</h4>
               <div class="option-list">
                 <label class="option-row">
                   <input type="checkbox" name="ep_q7" value="rest_lie" data-clinical="Episode relief: resting or lying down" />
@@ -376,27 +351,31 @@
                   <input type="checkbox" name="ep_q7" value="other" id="ep_q7_other_cb" data-clinical="Episode relief: other" />
                   <span>Other</span>
                 </label>
+                <label class="option-row">
+                  <input type="checkbox" name="ep_q7" value="unsure" data-clinical="Episode relief uncertain" />
+                  <span>Unsure / do not know</span>
+                </label>
               </div>
               <div id="ep-q7-other-wrap" class="hidden">
-                <label for="ep_q7_other_text" data-clinical="Other relief method details">Specify other relief:</label><br />
+                <label for="ep_q7_other_text" data-clinical="Other relief method details">Specify what helped:</label><br />
                 <input type="text" id="ep_q7_other_text" name="ep_q7_other_text" placeholder="Type what helped" />
               </div>
             </div>
           </div>
         </div>
 
-        <!-- Q2 -->
+        <!-- When -->
         <div class="q-card">
-          <h3 class="q-heading">Q2. When did this episode happen?</h3>
+          <h3 class="q-heading">When did this episode happen?</h3>
           <label for="ep_q2" data-clinical="Episode date and approximate time">
-            Date &amp; approximate time (e.g., Morning / Afternoon / Evening / Woke me up from sleep)
+            Date &amp; approximate time (e.g., Morning / Afternoon / Evening / Woke me up from sleep, or type unsure)
           </label><br />
-          <input type="text" id="ep_q2" name="ep_q2" placeholder="e.g., May 10, evening or woke me up from sleep" />
+          <input type="text" id="ep_q2" name="ep_q2" placeholder="e.g., May 10, evening or Unsure" />
         </div>
 
-        <!-- Q3 -->
+        <!-- Duration -->
         <div class="q-card">
-          <h3 class="q-heading">Q3. How long did the main feeling last?</h3>
+          <h3 class="q-heading">How long did the main feeling last?</h3>
           <div class="option-list">
             <label class="option-row">
               <input type="radio" name="ep_q3" value="under_1m" data-clinical="Brief/transient (<1 min)" />
@@ -419,15 +398,15 @@
               <span>More than 1 hour</span>
             </label>
             <label class="option-row">
-              <input type="radio" name="ep_q3" value="not_sure" data-clinical="Duration uncertain" />
-              <span>Not sure</span>
+              <input type="radio" name="ep_q3" value="unsure" data-clinical="Duration uncertain" />
+              <span>Unsure / do not know</span>
             </label>
           </div>
         </div>
 
-        <!-- Q4 -->
+        <!-- Frequency -->
         <div class="q-card">
-          <h3 class="q-heading">Q4. How often has something similar happened recently?</h3>
+          <h3 class="q-heading">How often has something similar happened recently?</h3>
           <div class="option-list">
             <label class="option-row">
               <input type="radio" name="ep_q4" value="first_time" data-clinical="Episode frequency: first time ever" />
@@ -449,12 +428,16 @@
               <input type="radio" name="ep_q4" value="almost_every_day" data-clinical="Episode frequency: almost every day" />
               <span>Almost every day</span>
             </label>
+            <label class="option-row">
+              <input type="radio" name="ep_q4" value="unsure" data-clinical="Episode frequency uncertain" />
+              <span>Unsure / do not know</span>
+            </label>
           </div>
         </div>
 
-        <!-- Q8 & Q8b -->
+        <!-- Activity before -->
         <div class="q-card">
-          <h3 class="q-heading">Q8. What were you doing right before it started? (Single choice)</h3>
+          <h3 class="q-heading">What were you doing right before it started?</h3>
           <div class="option-list">
             <label class="option-row">
               <input type="radio" name="ep_q8" value="lying_flat" data-clinical="Supine / at rest" />
@@ -484,10 +467,14 @@
               <input type="radio" name="ep_q8" value="post_exercise" data-clinical="Post-exertional recovery" />
               <span>Right after stopping exercise</span>
             </label>
+            <label class="option-row">
+              <input type="radio" name="ep_q8" value="unsure" data-clinical="Pre-episode activity uncertain" />
+              <span>Unsure / do not know</span>
+            </label>
           </div>
 
           <div id="q8b-followup" class="sub-q hidden">
-            <h4 class="q-heading">Q8b. Did sitting or lying back down make it feel better quickly?</h4>
+            <h4 class="q-heading">Did sitting or lying back down make it feel better quickly?</h4>
             <div class="option-list">
               <label class="option-row">
                 <input type="radio" name="ep_q8b" value="yes" data-clinical="Symptom improved quickly with sitting or lying down: yes" />
@@ -501,13 +488,17 @@
                 <input type="radio" name="ep_q8b" value="did_not" data-clinical="Did not sit or lie down during episode" />
                 <span>Didn't sit or lie down</span>
               </label>
+              <label class="option-row">
+                <input type="radio" name="ep_q8b" value="unsure" data-clinical="Response to sitting/lying down uncertain" />
+                <span>Unsure / do not know</span>
+              </label>
             </div>
           </div>
         </div>
 
-        <!-- Q9 -->
+        <!-- Stress level -->
         <div class="q-card">
-          <h3 class="q-heading">Q9. What was your emotional or stress level right before it started?</h3>
+          <h3 class="q-heading">What was your emotional or stress level right before it started?</h3>
           <div class="option-list">
             <label class="option-row">
               <input type="radio" name="ep_q9" value="calm" data-clinical="Pre-episode state: calm or relaxed" />
@@ -529,12 +520,16 @@
               <input type="radio" name="ep_q9" value="woke_up" data-clinical="Pre-episode state: woke from sleep without prior emotion" />
               <span>Woke me up from sleep (no emotion beforehand)</span>
             </label>
+            <label class="option-row">
+              <input type="radio" name="ep_q9" value="unsure" data-clinical="Pre-episode emotional state uncertain" />
+              <span>Unsure / do not know</span>
+            </label>
           </div>
         </div>
 
-        <!-- Q10 + Red Flag Callout -->
+        <!-- Associated symptoms + Red Flag Callout -->
         <div class="q-card">
-          <h3 class="q-heading">Q10. Did you experience any of these during the episode? (Select all that apply)</h3>
+          <h3 class="q-heading">Did you experience any of these during the episode? (Select all that apply)</h3>
           <div class="option-list">
             <label class="option-row">
               <input type="checkbox" name="ep_q10" value="vision_dimmed" data-clinical="Presyncope (visual)" />
@@ -564,6 +559,10 @@
               <input type="checkbox" name="ep_q10" value="none" data-clinical="No associated red-flag symptoms" />
               <span>None of these</span>
             </label>
+            <label class="option-row">
+              <input type="checkbox" name="ep_q10" value="unsure" data-clinical="Associated symptoms uncertain" />
+              <span>Unsure / do not know</span>
+            </label>
           </div>
 
           <div id="ep-redflag-callout" class="callout-box hidden" role="alert">
@@ -574,9 +573,9 @@
           </div>
         </div>
 
-        <!-- Q11 -->
+        <!-- Sleep -->
         <div class="q-card">
-          <h3 class="q-heading">Q11. How much sleep did you get the night before?</h3>
+          <h3 class="q-heading">How much sleep did you get the night before?</h3>
           <div class="option-list">
             <label class="option-row">
               <input type="radio" name="ep_q11" value="under_5h" data-clinical="Prior night sleep: <5 hours" />
@@ -594,12 +593,16 @@
               <input type="radio" name="ep_q11" value="9_plus_h" data-clinical="Prior night sleep: 9+ hours" />
               <span>9+ hours</span>
             </label>
+            <label class="option-row">
+              <input type="radio" name="ep_q11" value="unsure" data-clinical="Prior night sleep uncertain" />
+              <span>Unsure / do not know</span>
+            </label>
           </div>
         </div>
 
-        <!-- Q12 -->
+        <!-- Fluid intake -->
         <div class="q-card">
-          <h3 class="q-heading">Q12. How was your water/fluid intake that day before the episode?</h3>
+          <h3 class="q-heading">How was your water/fluid intake that day before the episode?</h3>
           <div class="option-list">
             <label class="option-row">
               <input type="radio" name="ep_q12" value="less_than_normal" data-clinical="Fluid intake prior to episode: less than normal" />
@@ -613,12 +616,16 @@
               <input type="radio" name="ep_q12" value="more_than_normal" data-clinical="Fluid intake prior to episode: more than normal" />
               <span>More than normal</span>
             </label>
+            <label class="option-row">
+              <input type="radio" name="ep_q12" value="unsure" data-clinical="Fluid intake uncertain" />
+              <span>Unsure / do not know</span>
+            </label>
           </div>
         </div>
 
-        <!-- Q13 & Q13b -->
+        <!-- Caffeine / nicotine -->
         <div class="q-card">
-          <h3 class="q-heading">Q13. Had you consumed any of these within the 6 hours before the episode? (Select all that apply)</h3>
+          <h3 class="q-heading">Had you consumed any of these within the 6 hours before the episode? (Select all that apply)</h3>
           <div class="option-list">
             <label class="option-row">
               <input type="checkbox" name="ep_q13" value="coffee_espresso" data-clinical="Recent intake (<6h): coffee, iced coffee, or espresso" />
@@ -644,10 +651,14 @@
               <input type="checkbox" name="ep_q13" value="none" data-clinical="No caffeine or nicotine in prior 6 hours" />
               <span>None of these</span>
             </label>
+            <label class="option-row">
+              <input type="checkbox" name="ep_q13" value="unsure" data-clinical="Caffeine or nicotine intake uncertain" />
+              <span>Unsure / do not know</span>
+            </label>
           </div>
 
           <div id="q13b-followup" class="sub-q hidden">
-            <h4 class="q-heading">Q13b. Roughly how much / how many servings?</h4>
+            <h4 class="q-heading">Roughly how much / how many servings?</h4>
             <div class="option-list">
               <label class="option-row">
                 <input type="radio" name="ep_q13b_servings" value="1_serving" data-clinical="Estimated intake amount: 1 serving" />
@@ -661,17 +672,24 @@
                 <input type="radio" name="ep_q13b_servings" value="3_plus_servings" data-clinical="Estimated intake amount: 3+ servings" />
                 <span>3+ servings</span>
               </label>
+              <label class="option-row">
+                <input type="radio" name="ep_q13b_servings" value="specific_amount" data-clinical="Estimated intake amount: specific amount entered" />
+                <span>Specific amount (type below)</span>
+              </label>
+              <label class="option-row">
+                <input type="radio" name="ep_q13b_servings" value="unsure" data-clinical="Estimated intake amount uncertain" />
+                <span>Unsure / do not know</span>
+              </label>
             </div>
-            <div class="sub-q">
-              <label for="ep_q13b_note" data-clinical="Additional detail on intake amount">Optional detail / amount note:</label><br />
-              <input type="text" id="ep_q13b_note" name="ep_q13b_note" placeholder="e.g., 1 can or approximate amount" />
+            <div id="ep-q13b-specific-wrap" class="hidden">
+              <input type="text" id="ep_q13b_note" name="ep_q13b_note" placeholder="Type specific name or amount" />
             </div>
           </div>
         </div>
 
-        <!-- Q14 -->
+        <!-- Recent illness -->
         <div class="q-card">
-          <h3 class="q-heading">Q14. Have you been sick in the past 2 weeks (cold, flu, fever, stomach bug, or lingering cough)?</h3>
+          <h3 class="q-heading">Have you been sick in the past 2 weeks (cold, flu, fever, stomach bug, or lingering cough)?</h3>
           <div class="option-list">
             <label class="option-row">
               <input type="radio" name="ep_q14" value="currently_sick" data-clinical="Recent illness (past 2 weeks): currently sick" />
@@ -685,12 +703,16 @@
               <input type="radio" name="ep_q14" value="no" data-clinical="Recent illness (past 2 weeks): none reported" />
               <span>No</span>
             </label>
+            <label class="option-row">
+              <input type="radio" name="ep_q14" value="unsure" data-clinical="Recent illness uncertain" />
+              <span>Unsure / do not know</span>
+            </label>
           </div>
         </div>
 
-        <!-- Q15 & Q15b -->
+        <!-- Medications -->
         <div class="q-card">
-          <h3 class="q-heading">Q15. Did you take any medications or supplements in the 24 hours before this episode? (Select all that apply)</h3>
+          <h3 class="q-heading">Did you take any medications or supplements in the 24 hours before this episode? (Select all that apply)</h3>
           <div class="option-list">
             <label class="option-row">
               <input type="checkbox" name="ep_q15" value="adhd_stimulant" data-clinical="Medication/supplement (<24h): prescription ADHD or stimulant medication" />
@@ -720,10 +742,14 @@
               <input type="checkbox" name="ep_q15" value="none" data-clinical="No medications or supplements in prior 24 hours" />
               <span>None</span>
             </label>
+            <label class="option-row">
+              <input type="checkbox" name="ep_q15" value="unsure" data-clinical="Medication or supplement intake uncertain" />
+              <span>Unsure / do not know</span>
+            </label>
           </div>
 
           <div id="q15b-followup" class="sub-q hidden">
-            <h4 class="q-heading">Q15b. Did you recently start this, skip a dose, or change the dose?</h4>
+            <h4 class="q-heading">Did you recently start this, skip a dose, or change the dose?</h4>
             <div class="option-list">
               <label class="option-row">
                 <input type="radio" name="ep_q15b" value="started_recently" data-clinical="Medication regimen change: started recently" />
@@ -741,14 +767,18 @@
                 <input type="radio" name="ep_q15b" value="same_routine" data-clinical="Medication regimen change: same routine as usual" />
                 <span>Same routine as usual</span>
               </label>
+              <label class="option-row">
+                <input type="radio" name="ep_q15b" value="unsure" data-clinical="Medication regimen change uncertain" />
+                <span>Unsure / do not know</span>
+              </label>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- Q16: Save & add another episode OR move to next section -->
+      <!-- Log another episode -->
       <div class="q-card">
-        <h3 class="q-heading">Q16. Do you want to log another episode from the past 1–3 weeks?</h3>
+        <h3 class="q-heading">Do you want to log another episode from the past 1–3 weeks?</h3>
         <div class="option-list">
           <label class="option-row">
             <input type="radio" name="ep_q16" value="yes_add_another" data-clinical="Save current episode and restart episode questionnaire for another episode" />
@@ -756,7 +786,7 @@
           </label>
           <label class="option-row">
             <input type="radio" name="ep_q16" value="no_next" data-clinical="Finish episode logging and proceed to Personal & Family Heart History" />
-            <span>No (Next Section)</span>
+            <span>No (next section)</span>
           </label>
         </div>
         <div id="add-episode-action-wrap" class="sub-q hidden">
@@ -766,7 +796,7 @@
         </div>
       </div>
 
-      <div class="nav-bar no-print">
+      <div class="nav-bar">
         <span id="episode-status-msg"></span>
         <button type="button" class="action-btn" id="to-history-btn">Next: Personal &amp; Family Heart History →</button>
       </div>
@@ -776,9 +806,8 @@
     <section class="section-block hidden" id="step-history" data-step-panel="history" aria-label="Personal and Family Heart History">
       <h2 class="section-title">Personal &amp; Family Heart History</h2>
 
-      <!-- History Q1 -->
       <div class="q-card">
-        <h3 class="q-heading">Q1. Before these recent episodes, have you ever had any of the following? (Select all that apply)</h3>
+        <h3 class="q-heading">Before these recent episodes, have you ever had any of the following? (Select all that apply)</h3>
         <div class="option-list">
           <label class="option-row">
             <input type="checkbox" name="hx_q1" value="syncope_exertion" data-clinical="[RED FLAG] Prior exertional/triggered syncope" />
@@ -804,12 +833,15 @@
             <input type="checkbox" name="hx_q1" value="none" data-clinical="No prior cardiac symptom flags" />
             <span>None of these</span>
           </label>
+          <label class="option-row">
+            <input type="checkbox" name="hx_q1" value="unsure" data-clinical="Prior cardiac symptoms uncertain" />
+            <span>Unsure / do not know</span>
+          </label>
         </div>
       </div>
 
-      <!-- History Q2 & Q2b -->
       <div class="q-card">
-        <h3 class="q-heading">Q2. Has a doctor ever told you that you have any of the following? (Select all that apply)</h3>
+        <h3 class="q-heading">Has a doctor ever told you that you have any of the following? (Select all that apply)</h3>
         <div class="option-list">
           <label class="option-row">
             <input type="checkbox" name="hx_q2" value="murmur" data-clinical="Known heart murmur" />
@@ -829,12 +861,12 @@
           </label>
           <label class="option-row">
             <input type="checkbox" name="hx_q2" value="none_unsure" data-clinical="No known prior cardiac diagnosis" />
-            <span>None / Not sure</span>
+            <span>None / Unsure</span>
           </label>
         </div>
 
         <div id="hx-q2b-followup" class="sub-q hidden">
-          <h4 class="q-heading">Q2b. Do you currently see a heart specialist (cardiologist) or take heart medication?</h4>
+          <h4 class="q-heading">Do you currently see a heart specialist (cardiologist) or take heart medication?</h4>
           <div class="option-list">
             <label class="option-row">
               <input type="radio" name="hx_q2b" value="yes" data-clinical="Active cardiologist care or cardiac medication: yes" />
@@ -846,15 +878,14 @@
             </label>
             <label class="option-row">
               <input type="radio" name="hx_q2b" value="not_sure" data-clinical="Active cardiologist care or cardiac medication: not sure" />
-              <span>Not sure</span>
+              <span>Unsure / do not know</span>
             </label>
           </div>
         </div>
       </div>
 
-      <!-- History Q3 -->
       <div class="q-card">
-        <h3 class="q-heading">Q3. Have you ever been restricted from sports or gym class by a doctor because of your heart?</h3>
+        <h3 class="q-heading">Have you ever been restricted from sports or gym class by a doctor because of your heart?</h3>
         <div class="option-list">
           <label class="option-row">
             <input type="radio" name="hx_q3" value="yes" data-clinical="Prior sports restriction (cardiac)" />
@@ -866,33 +897,31 @@
           </label>
           <label class="option-row">
             <input type="radio" name="hx_q3" value="not_sure" data-clinical="Prior cardiac sports restriction: not sure" />
-            <span>Not sure</span>
+            <span>Unsure / do not know</span>
           </label>
         </div>
       </div>
 
-      <!-- History Q4 & Family History Q5–Q7 -->
       <div class="q-card">
-        <h3 class="q-heading">Q4. Do you have information about your biological family's health history?</h3>
+        <h3 class="q-heading">Do you have information about your biological family's health history?</h3>
         <div class="option-list">
           <label class="option-row">
             <input type="radio" name="hx_q4" value="yes_most" data-clinical="Family cardiac history available: knows most details" />
-            <span>Yes, I know most of it (continue to Q5)</span>
+            <span>Yes, I know most of it</span>
           </label>
           <label class="option-row">
             <input type="radio" name="hx_q4" value="partially" data-clinical="Family cardiac history available: partial details" />
-            <span>Partially — I know some details (continue to Q5)</span>
+            <span>Partially — I know some details</span>
           </label>
           <label class="option-row">
-            <input type="radio" name="hx_q4" value="no" data-clinical="Family cardiac history unknown / unavailable (skip rest of section)" />
-            <span>No — adopted, out of contact, or not sure</span>
+            <input type="radio" name="hx_q4" value="no" data-clinical="Family cardiac history unknown / unavailable" />
+            <span>No — adopted, out of contact, or unsure</span>
           </label>
         </div>
 
         <div id="family-history-questions" class="sub-q hidden">
-          <!-- Q5 & Q5b -->
           <div class="sub-q">
-            <h4 class="q-heading">Q5. Has a biological relative ever died suddenly and unexpectedly from a heart problem or from an unexplained drowning or single-car crash, especially under age 50?</h4>
+            <h4 class="q-heading">Has a biological relative ever died suddenly and unexpectedly from a heart problem or from an unexplained drowning or single-car crash, especially under age 50?</h4>
             <div class="option-list">
               <label class="option-row">
                 <input type="radio" name="hx_q5" value="first_degree" data-clinical="[RED FLAG] Sudden unexplained death" />
@@ -908,21 +937,20 @@
               </label>
               <label class="option-row">
                 <input type="radio" name="hx_q5" value="not_sure" data-clinical="Sudden unexplained relative death: not sure" />
-                <span>Not sure</span>
+                <span>Unsure / do not know</span>
               </label>
             </div>
 
             <div id="hx-q5b-followup" class="sub-q hidden">
               <label for="hx_q5b" data-clinical="Approximate age at sudden relative death">
-                Q5b. Roughly what age were they (if known or answer not sure)?
+                Roughly what age were they (if known, or type unsure)?
               </label><br />
-              <input type="text" id="hx_q5b" name="hx_q5b" placeholder="e.g., 38 or Not sure" />
+              <input type="text" id="hx_q5b" name="hx_q5b" placeholder="e.g., 38 or Unsure" />
             </div>
           </div>
 
-          <!-- Q6 & Q6b -->
           <div class="sub-q">
-            <h4 class="q-heading">Q6. Has a biological relative been diagnosed with an inherited heart muscle or heart-rhythm condition? (Select all that apply)</h4>
+            <h4 class="q-heading">Has a biological relative been diagnosed with an inherited heart muscle or heart-rhythm condition? (Select all that apply)</h4>
             <div class="option-list">
               <label class="option-row">
                 <input type="checkbox" name="hx_q6" value="cardiomyopathy" data-clinical="Family history: cardiomyopathy (HCM/ARVC)" />
@@ -942,48 +970,47 @@
               </label>
               <label class="option-row">
                 <input type="checkbox" name="hx_q6" value="not_sure" data-clinical="Family history of inherited heart/rhythm condition: not sure" />
-                <span>Not sure</span>
+                <span>Unsure / do not know</span>
               </label>
             </div>
 
             <div id="hx-q6b-followup" class="sub-q hidden">
-              <h4 class="q-heading">Q6b. Which relative(s)? (Select all that apply)</h4>
+              <h4 class="q-heading">Which relative(s)? (Select all that apply)</h4>
               <div class="option-list">
                 <label class="option-row">
-                  <input type="checkbox" name="hx_q6b" value="parent" data-clinical="Affected relative (Q6): parent" />
+                  <input type="checkbox" name="hx_q6b" value="parent" data-clinical="Affected relative: parent" />
                   <span>Parent</span>
                 </label>
                 <label class="option-row">
-                  <input type="checkbox" name="hx_q6b" value="sibling" data-clinical="Affected relative (Q6): sibling" />
+                  <input type="checkbox" name="hx_q6b" value="sibling" data-clinical="Affected relative: sibling" />
                   <span>Sibling</span>
                 </label>
                 <label class="option-row">
-                  <input type="checkbox" name="hx_q6b" value="grandparent" data-clinical="Affected relative (Q6): grandparent" />
+                  <input type="checkbox" name="hx_q6b" value="grandparent" data-clinical="Affected relative: grandparent" />
                   <span>Grandparent</span>
                 </label>
                 <label class="option-row">
-                  <input type="checkbox" name="hx_q6b" value="aunt_uncle" data-clinical="Affected relative (Q6): aunt/uncle" />
+                  <input type="checkbox" name="hx_q6b" value="aunt_uncle" data-clinical="Affected relative: aunt/uncle" />
                   <span>Aunt/Uncle</span>
                 </label>
                 <label class="option-row">
-                  <input type="checkbox" name="hx_q6b" value="cousin" data-clinical="Affected relative (Q6): cousin" />
+                  <input type="checkbox" name="hx_q6b" value="cousin" data-clinical="Affected relative: cousin" />
                   <span>Cousin</span>
                 </label>
                 <label class="option-row">
-                  <input type="checkbox" name="hx_q6b" value="distant_relative" data-clinical="Affected relative (Q6): distant relative" />
+                  <input type="checkbox" name="hx_q6b" value="distant_relative" data-clinical="Affected relative: distant relative" />
                   <span>Distant Relative</span>
                 </label>
                 <label class="option-row">
-                  <input type="checkbox" name="hx_q6b" value="not_sure" data-clinical="Affected relative (Q6): not sure" />
-                  <span>Not sure</span>
+                  <input type="checkbox" name="hx_q6b" value="not_sure" data-clinical="Affected relative: not sure" />
+                  <span>Unsure / do not know</span>
                 </label>
               </div>
             </div>
           </div>
 
-          <!-- Q7 & Q7b -->
           <div class="sub-q">
-            <h4 class="q-heading">Q7. Has a biological relative had any of these before 50? (Select all that apply)</h4>
+            <h4 class="q-heading">Has a biological relative had any of these before 50? (Select all that apply)</h4>
             <div class="option-list">
               <label class="option-row">
                 <input type="checkbox" name="hx_q7" value="cad_mi_before_50" data-clinical="Family history (<50): myocardial infarction, CAD, stent, or bypass" />
@@ -1007,21 +1034,21 @@
               </label>
               <label class="option-row">
                 <input type="checkbox" name="hx_q7" value="not_sure" data-clinical="Family history (<50) cardiac events: not sure" />
-                <span>Not sure</span>
+                <span>Unsure / do not know</span>
               </label>
             </div>
 
             <div id="hx-q7b-followup" class="sub-q hidden">
               <label for="hx_q7b" data-clinical="Relatives and approximate age at diagnosis (<50)">
-                Q7b. Which relative(s) and approximate age at diagnosis (if known or answer not sure)?
+                Which relative(s) and approximate age at diagnosis (if known, or type unsure)?
               </label><br />
-              <input type="text" id="hx_q7b" name="hx_q7b" placeholder="e.g., Father, age 44 or Not sure" />
+              <input type="text" id="hx_q7b" name="hx_q7b" placeholder="e.g., Father, age 44 or Unsure" />
             </div>
           </div>
         </div>
       </div>
 
-      <div class="nav-bar no-print">
+      <div class="nav-bar">
         <button type="button" class="action-btn" id="back-to-episode-btn">← Back: Recent Episode Log</button>
         <button type="button" class="action-btn" id="to-standing-btn">Next: At-Home Standing Heart Rate Check →</button>
       </div>
@@ -1064,7 +1091,7 @@
         </div>
 
         <div class="q-card">
-          <h3 class="q-heading">Q0. How do you want to measure your heart rate?</h3>
+          <h3 class="q-heading">How do you want to measure your heart rate?</h3>
           <div class="option-list" role="radiogroup" aria-label="Measurement method">
             <label class="option-row">
               <input type="radio" name="hr_method" value="smartwatch" data-clinical="Heart rate measurement method: wearable smartwatch or fitness tracker" />
@@ -1078,6 +1105,10 @@
               <input type="radio" name="hr_method" value="manual_palpation" data-clinical="Heart rate measurement method: manual radial or carotid pulse count (15s x 4)" />
               <span>Counted manually at wrist/neck (Count the beats for 15 seconds, then multiply by 4 to get beats per minute)</span>
             </label>
+            <label class="option-row">
+              <input type="radio" name="hr_method" value="unsure" data-clinical="Heart rate measurement method uncertain" />
+              <span>Unsure / do not know</span>
+            </label>
           </div>
         </div>
 
@@ -1085,28 +1116,28 @@
           <h3 class="q-heading">Instructions for Test</h3>
 
           <div class="sub-q">
-            <h4 class="q-heading">Q2. Step 1 — Resting Flat (5 minutes)</h4>
+            <h4 class="q-heading">Resting flat (5 minutes)</h4>
             <p>"Lie flat on your back, stay still and quiet for 5 minutes (use your phone timer), then measure your heart rate."</p>
             <label for="hr_supine" data-clinical="Resting supine heart rate (bpm)">Resting (supine) heart rate (bpm)</label><br />
             <input type="number" id="hr_supine" name="hr_supine" min="25" max="260" step="1" placeholder="bpm" data-clinical="Supine baseline HR (bpm)" />
           </div>
 
           <div class="sub-q">
-            <h4 class="q-heading">Q3. Step 2 — Standing (1 minute)</h4>
+            <h4 class="q-heading">Standing (1 minute)</h4>
             <p>"Stand up calmly and stay still next to your bed/couch (don't lock your knees or walk around). Measure your heart rate after 1 minute."</p>
             <label for="hr_stand_1m" data-clinical="Standing heart rate at 1 minute (bpm)">Standing HR at 1 min (bpm)</label><br />
             <input type="number" id="hr_stand_1m" name="hr_stand_1m" min="25" max="260" step="1" placeholder="bpm" data-clinical="Standing HR at 1 min (bpm)" />
           </div>
 
           <div class="sub-q">
-            <h4 class="q-heading">Q4. Step 3 — Standing (3 minutes)</h4>
+            <h4 class="q-heading">Standing (3 minutes)</h4>
             <p>"Keep standing calmly. Measure your heart rate again at 3 minutes."</p>
             <label for="hr_stand_3m" data-clinical="Standing heart rate at 3 minutes (bpm)">Standing HR at 3 min (bpm)</label><br />
             <input type="number" id="hr_stand_3m" name="hr_stand_3m" min="25" max="260" step="1" placeholder="bpm" data-clinical="Standing HR at 3 min (bpm)" />
           </div>
 
           <div class="sub-q">
-            <h4 class="q-heading">Q5. Step 4 — Standing (5 minutes)</h4>
+            <h4 class="q-heading">Standing (5 minutes)</h4>
             <p>"Measure your heart rate one last time at 5 minutes, then sit back down."</p>
             <label for="hr_stand_5m" data-clinical="Standing heart rate at 5 minutes (bpm)">Standing HR at 5 min (bpm)</label><br />
             <input type="number" id="hr_stand_5m" name="hr_stand_5m" min="25" max="260" step="1" placeholder="bpm" data-clinical="Standing HR at 5 min (bpm)" />
@@ -1114,7 +1145,7 @@
         </div>
 
         <div class="q-card">
-          <h3 class="q-heading">Q6. Did you notice any symptoms while standing? (Select all that apply)</h3>
+          <h3 class="q-heading">Did you notice any symptoms while standing? (Select all that apply)</h3>
           <div class="option-list">
             <label class="option-row">
               <input type="checkbox" name="standing_symptoms" value="lightheadedness_dizziness" data-clinical="Orthostatic symptom: lightheadedness or dizziness" />
@@ -1140,35 +1171,28 @@
               <input type="checkbox" name="standing_symptoms" value="no_symptoms" data-clinical="No orthostatic symptoms reported during standing check" />
               <span>No symptoms at all</span>
             </label>
+            <label class="option-row">
+              <input type="checkbox" name="standing_symptoms" value="unsure" data-clinical="Orthostatic symptoms uncertain" />
+              <span>Unsure / do not know</span>
+            </label>
           </div>
         </div>
       </div>
 
-      <div class="nav-bar no-print">
+      <div class="nav-bar">
         <button type="button" class="action-btn" id="back-to-history-btn">← Back: Personal &amp; Family Heart History</button>
-        <button type="button" class="action-btn" id="to-summary-btn">Next: Visit Summary →</button>
-      </div>
-    </section>
-
-    <!-- ==================== STEP 4: VISIT SUMMARY ==================== -->
-    <section class="section-block hidden" id="step-summary" data-step-panel="summary" aria-label="Visit Summary" aria-live="polite">
-      <h2 class="section-title">Visit Summary</h2>
-      <div id="summary-content">Complete any items above to build your visit summary.</div>
-
-      <div class="nav-bar no-print">
-        <button type="button" class="action-btn" id="back-to-standing-btn">← Back: At-Home Standing Heart Rate Check</button>
         <div>
-          <button type="button" class="action-btn" id="print-summary-btn">Print / Save Summary</button>
+          <button type="button" class="action-btn" id="create-summary-btn">Create Visit Summary</button>
           <button type="button" class="action-btn" id="reset-all-btn">Clear All Answers</button>
         </div>
       </div>
+      <p id="summary-link-status"></p>
     </section>
   </main>
 
   <script>
     (function () {
       const app = document.getElementById('visit-prep-app');
-      const summaryContent = document.getElementById('summary-content');
       const savedEpisodes = [];
 
       const stepTabs = Array.from(document.querySelectorAll('.step-tab'));
@@ -1198,20 +1222,18 @@
       document.getElementById('back-to-episode-btn').addEventListener('click', () => goToStep('episode'));
       document.getElementById('to-standing-btn').addEventListener('click', () => goToStep('standing'));
       document.getElementById('back-to-history-btn').addEventListener('click', () => goToStep('history'));
-      document.getElementById('to-summary-btn').addEventListener('click', () => goToStep('summary'));
-      document.getElementById('back-to-standing-btn').addEventListener('click', () => goToStep('standing'));
 
-      function enforceExclusiveNone(checkboxes, noneValues) {
+      function enforceExclusiveNone(checkboxes, exclusiveValues) {
         checkboxes.forEach((cb) => {
           cb.addEventListener('change', () => {
-            const isNone = noneValues.includes(cb.value);
-            if (isNone && cb.checked) {
+            const isExclusive = exclusiveValues.includes(cb.value);
+            if (isExclusive && cb.checked) {
               checkboxes.forEach((other) => {
                 if (other !== cb) other.checked = false;
               });
-            } else if (!isNone && cb.checked) {
+            } else if (!isExclusive && cb.checked) {
               checkboxes.forEach((other) => {
-                if (noneValues.includes(other.value)) other.checked = false;
+                if (exclusiveValues.includes(other.value)) other.checked = false;
               });
             }
             updateUI();
@@ -1232,15 +1254,17 @@
       const hxQ7Boxes = Array.from(document.querySelectorAll('input[name="hx_q7"]'));
       const standingSymBoxes = Array.from(document.querySelectorAll('input[name="standing_symptoms"]'));
 
-      enforceExclusiveNone(epQ10Boxes, ['none']);
-      enforceExclusiveNone(epQ13Boxes, ['none']);
-      enforceExclusiveNone(epQ15Boxes, ['none']);
-      enforceExclusiveNone(hxQ1Boxes, ['none']);
+      enforceExclusiveNone(epQ1Boxes, ['unsure']);
+      enforceExclusiveNone(epQ7Boxes, ['unsure']);
+      enforceExclusiveNone(epQ10Boxes, ['none', 'unsure']);
+      enforceExclusiveNone(epQ13Boxes, ['none', 'unsure']);
+      enforceExclusiveNone(epQ15Boxes, ['none', 'unsure']);
+      enforceExclusiveNone(hxQ1Boxes, ['none', 'unsure']);
       enforceExclusiveNone(hxQ2Boxes, ['none_unsure']);
       enforceExclusiveNone(hxQ6Boxes, ['none', 'not_sure']);
       enforceExclusiveNone(hxQ6bBoxes, ['not_sure']);
       enforceExclusiveNone(hxQ7Boxes, ['none', 'not_sure']);
-      enforceExclusiveNone(standingSymBoxes, ['no_symptoms']);
+      enforceExclusiveNone(standingSymBoxes, ['no_symptoms', 'unsure']);
 
       function getCheckedItems(selector) {
         return Array.from(document.querySelectorAll(selector + ':checked')).map((el) => ({
@@ -1273,7 +1297,7 @@
           q1Values.includes('fast') || q1Values.includes('pounding') || q1Values.includes('irregular');
 
         const q8Radio = getRadioItem('ep_q8');
-        const showQ8b = Boolean(q8Radio && q8Radio.value !== 'lying_flat' && q8Radio.value !== 'sitting_quietly');
+        const showQ8b = Boolean(q8Radio && !['lying_flat', 'sitting_quietly', 'unsure'].includes(q8Radio.value));
 
         const q10Checked = getCheckedItems('input[name="ep_q10"]');
         const hasRedFlag = q10Checked.some((x) =>
@@ -1281,10 +1305,10 @@
         );
 
         const q13Checked = getCheckedItems('input[name="ep_q13"]');
-        const showQ13b = q13Checked.some((x) => x.value !== 'none');
+        const showQ13b = q13Checked.some((x) => !['none', 'unsure'].includes(x.value));
 
         const q15Checked = getCheckedItems('input[name="ep_q15"]');
-        const showQ15b = q15Checked.some((x) => x.value !== 'none');
+        const showQ15b = q15Checked.some((x) => !['none', 'unsure'].includes(x.value));
 
         const notes = [];
         if (q1Checked.length) notes.push(`Main feeling: ${q1Checked.map((i) => i.label).join(', ')}`);
@@ -1332,8 +1356,9 @@
           if (showQ13b) {
             const srv = getRadioItem('ep_q13b_servings');
             const note = document.getElementById('ep_q13b_note').value.trim();
-            const extra = [srv ? srv.label : '', note].filter(Boolean).join('; ');
-            if (extra) q13Str += ` (${extra})`;
+            if (srv) {
+              q13Str += srv.value === 'specific_amount' && note ? ` (${note})` : ` (${srv.label})`;
+            }
           }
           notes.push(q13Str);
         }
@@ -1427,7 +1452,6 @@
         document.getElementById('active-episode-number').textContent = String(nextEpNum);
         document.getElementById('btn-ep-num').textContent = String(nextEpNum);
 
-        // Section 1 conditional visibility
         const q1Checked = getCheckedItems('input[name="ep_q1"]');
         const q1Values = q1Checked.map((x) => x.value);
         const showRhythmFollowup =
@@ -1439,7 +1463,7 @@
         document.getElementById('ep-q7-other-wrap').classList.toggle('hidden', !showQ7Other);
 
         const q8Radio = getRadioItem('ep_q8');
-        const showQ8b = Boolean(q8Radio && q8Radio.value !== 'lying_flat' && q8Radio.value !== 'sitting_quietly');
+        const showQ8b = Boolean(q8Radio && !['lying_flat', 'sitting_quietly', 'unsure'].includes(q8Radio.value));
         document.getElementById('q8b-followup').classList.toggle('hidden', !showQ8b);
 
         const q10Checked = getCheckedItems('input[name="ep_q10"]');
@@ -1447,15 +1471,19 @@
           ['passed_out', 'chest_pressure', 'severe_sob'].includes(x.value)
         );
         const anySavedRedFlag = savedEpisodes.some((ep) => ep.hasRedFlag);
-        const showRedFlag = currentRedFlag || anySavedRedFlag;
-        document.getElementById('ep-redflag-callout').classList.toggle('hidden', !showRedFlag);
+        document.getElementById('ep-redflag-callout').classList.toggle('hidden', !(currentRedFlag || anySavedRedFlag));
 
         const q13Checked = getCheckedItems('input[name="ep_q13"]');
-        const showQ13b = q13Checked.some((x) => x.value !== 'none');
+        const showQ13b = q13Checked.some((x) => !['none', 'unsure'].includes(x.value));
         document.getElementById('q13b-followup').classList.toggle('hidden', !showQ13b);
 
+        const q13bRadio = getRadioItem('ep_q13b_servings');
+        document
+          .getElementById('ep-q13b-specific-wrap')
+          .classList.toggle('hidden', !(showQ13b && q13bRadio && q13bRadio.value === 'specific_amount'));
+
         const q15Checked = getCheckedItems('input[name="ep_q15"]');
-        const showQ15b = q15Checked.some((x) => x.value !== 'none');
+        const showQ15b = q15Checked.some((x) => !['none', 'unsure'].includes(x.value));
         document.getElementById('q15b-followup').classList.toggle('hidden', !showQ15b);
 
         const q16Radio = getRadioItem('ep_q16');
@@ -1463,7 +1491,6 @@
           .getElementById('add-episode-action-wrap')
           .classList.toggle('hidden', !(q16Radio && q16Radio.value === 'yes_add_another'));
 
-        // Section 2 conditional visibility
         const hxQ2Checked = getCheckedItems('input[name="hx_q2"]');
         const showHxQ2b = hxQ2Checked.some((x) => x.value !== 'none_unsure');
         document.getElementById('hx-q2b-followup').classList.toggle('hidden', !showHxQ2b);
@@ -1484,11 +1511,17 @@
         const showHxQ7b = showFamilyHx && hxQ7Checked.some((x) => !['none', 'not_sure'].includes(x.value));
         document.getElementById('hx-q7b-followup').classList.toggle('hidden', !showHxQ7b);
 
-        // Section 3 visibility & calculations
         const standingChoice = getRadioItem('do_standing_test');
         const showStandingBody = Boolean(standingChoice && standingChoice.value === 'yes');
         document.getElementById('standing-test-content').classList.toggle('hidden', !showStandingBody);
+      }
 
+      function collectPayloadForSummary() {
+        if (hasAnyCurrentEpisodeInput()) {
+          saveCurrentEpisodeToList();
+        }
+        const standingChoice = getRadioItem('do_standing_test');
+        const showStandingBody = Boolean(standingChoice && standingChoice.value === 'yes');
         const supine = toPosNum(document.getElementById('hr_supine').value);
         const stand1m = toPosNum(document.getElementById('hr_stand_1m').value);
         const stand3m = toPosNum(document.getElementById('hr_stand_3m').value);
@@ -1497,113 +1530,43 @@
         const maxStandingHr = standVals.length > 0 ? Math.max(...standVals) : null;
         const maxDeltaBpm = supine !== null && maxStandingHr !== null ? maxStandingHr - supine : null;
 
-        const standingData = {
-          participation: standingChoice,
-          skipped: standingChoice ? standingChoice.value === 'no' : false,
-          method: showStandingBody ? getRadioItem('hr_method') : null,
-          readings: showStandingBody ? { supine, stand1m, stand3m, stand5m } : { supine: null, stand1m: null, stand3m: null, stand5m: null },
-          maxStandingHr: showStandingBody ? maxStandingHr : null,
-          maxDeltaBpm: showStandingBody ? maxDeltaBpm : null,
-          symptoms: showStandingBody ? getCheckedItems('input[name="standing_symptoms"]') : []
+        return {
+          createdAt: new Date().toISOString(),
+          episodes: savedEpisodes.slice(),
+          history: {
+            priorSymptoms: getCheckedItems('input[name="hx_q1"]'),
+            priorDiagnoses: getCheckedItems('input[name="hx_q2"]'),
+            activeCardiologistOrMeds: getRadioItem('hx_q2b'),
+            sportsRestriction: getRadioItem('hx_q3'),
+            familyHistoryAvailable: getRadioItem('hx_q4'),
+            suddenDeath: getRadioItem('hx_q5'),
+            suddenDeathAge: document.getElementById('hx_q5b').value.trim(),
+            inheritedConditions: getCheckedItems('input[name="hx_q6"]'),
+            inheritedRelatives: getCheckedItems('input[name="hx_q6b"]'),
+            earlyCardiacEvents: getCheckedItems('input[name="hx_q7"]'),
+            earlyCardiacDetails: document.getElementById('hx_q7b').value.trim()
+          },
+          standingCheck: {
+            participation: standingChoice,
+            method: showStandingBody ? getRadioItem('hr_method') : null,
+            readings: { supine, stand1m, stand3m, stand5m },
+            maxStandingHr,
+            maxDeltaBpm,
+            symptoms: showStandingBody ? getCheckedItems('input[name="standing_symptoms"]') : []
+          }
         };
-
-        window.YouthHeartVisitPrep = window.YouthHeartVisitPrep || {};
-        window.YouthHeartVisitPrep.episodes = savedEpisodes.slice();
-        window.YouthHeartVisitPrep.standingCheck = standingData;
-
-        // Build readable visit summary
-        const parts = [];
-
-        if (showRedFlag) {
-          parts.push(
-            `<div class="summary-item"><strong>Care Alert:</strong> Red-flag symptom selected (fainting, chest pressure, or severe shortness of breath). Seek prompt medical care or urgent/emergency help if symptoms are happening right now.</div>`
-          );
-        }
-
-        const episodeSummaryLines = [];
-        savedEpisodes.forEach((ep, idx) => {
-          episodeSummaryLines.push(`<div><strong>Episode ${idx + 1}:</strong> ${ep.text}</div>`);
-        });
-        const draftEp = buildCurrentEpisodeSummary();
-        if (draftEp.notes.length) {
-          episodeSummaryLines.push(`<div><strong>Episode ${nextEpNum} (in progress):</strong> ${draftEp.notes.join(' • ')}</div>`);
-        }
-        if (episodeSummaryLines.length) {
-          parts.push(`<div class="summary-item"><strong>Recent Episode Log:</strong>${episodeSummaryLines.join('')}</div>`);
-        }
-
-        const hxNotes = [];
-        if (hxQ1Boxes.some((b) => b.checked)) {
-          hxNotes.push(`Prior symptoms: ${getCheckedItems('input[name="hx_q1"]').map((i) => i.label).join(', ')}`);
-        }
-        if (hxQ2Boxes.some((b) => b.checked)) {
-          let q2Str = `Prior diagnosis: ${getCheckedItems('input[name="hx_q2"]').map((i) => i.label).join(', ')}`;
-          if (showHxQ2b) {
-            const q2b = getRadioItem('hx_q2b');
-            if (q2b) q2Str += ` (Cardiologist/meds: ${q2b.label})`;
-          }
-          hxNotes.push(q2Str);
-        }
-        const hxQ3 = getRadioItem('hx_q3');
-        if (hxQ3) hxNotes.push(`Sports/gym restriction: ${hxQ3.label}`);
-        if (hxQ4Radio) {
-          hxNotes.push(`Family history info: ${hxQ4Radio.label}`);
-          if (showFamilyHx) {
-            if (hxQ5Radio) {
-              let q5Str = `Sudden unexplained relative death: ${hxQ5Radio.label}`;
-              const age5b = document.getElementById('hx_q5b').value.trim();
-              if (showHxQ5b && age5b) q5Str += ` (Approx. age: ${age5b})`;
-              hxNotes.push(q5Str);
-            }
-            if (hxQ6Boxes.some((b) => b.checked)) {
-              let q6Str = `Inherited heart/rhythm condition in family: ${getCheckedItems('input[name="hx_q6"]').map((i) => i.label).join(', ')}`;
-              const rels6b = getCheckedItems('input[name="hx_q6b"]');
-              if (showHxQ6b && rels6b.length) q6Str += ` (Relatives: ${rels6b.map((r) => r.label).join(', ')})`;
-              hxNotes.push(q6Str);
-            }
-            if (hxQ7Boxes.some((b) => b.checked)) {
-              let q7Str = `Family cardiac events before age 50: ${getCheckedItems('input[name="hx_q7"]').map((i) => i.label).join(', ')}`;
-              const age7b = document.getElementById('hx_q7b').value.trim();
-              if (showHxQ7b && age7b) q7Str += ` (Details: ${age7b})`;
-              hxNotes.push(q7Str);
-            }
-          }
-        }
-
-        if (hxNotes.length) {
-          parts.push(`<div class="summary-item"><strong>Personal &amp; Family Heart History:</strong> ${hxNotes.join(' • ')}</div>`);
-        }
-
-        if (standingChoice) {
-          if (standingChoice.value === 'no') {
-            parts.push(`<div class="summary-item"><strong>At-Home Standing Heart Rate Check:</strong> Skipped</div>`);
-          } else {
-            const stNotes = [];
-            if (standingData.method) stNotes.push(`Method: ${standingData.method.label}`);
-            stNotes.push(
-              `HR readings — Supine: ${supine !== null ? supine + ' bpm' : '—'}, 1 min: ${stand1m !== null ? stand1m + ' bpm' : '—'}, 3 min: ${stand3m !== null ? stand3m + ' bpm' : '—'}, 5 min: ${stand5m !== null ? stand5m + ' bpm' : '—'}`
-            );
-            if (maxDeltaBpm !== null) {
-              stNotes.push(`Max jump vs. supine: ${maxDeltaBpm >= 0 ? '+' : ''}${maxDeltaBpm} bpm`);
-            }
-            if (standingData.symptoms.length) {
-              stNotes.push(`Standing symptoms: ${standingData.symptoms.map((s) => s.label).join(', ')}`);
-            }
-            parts.push(`<div class="summary-item"><strong>At-Home Standing Heart Rate Check:</strong> ${stNotes.join(' • ')}</div>`);
-          }
-        }
-
-        summaryContent.innerHTML = parts.length
-          ? parts.join('')
-          : 'Complete any items above to build your visit summary.';
       }
+
+      document.getElementById('create-summary-btn').addEventListener('click', () => {
+        const payload = collectPayloadForSummary();
+        localStorage.setItem('youthHeartVisitPrepData', JSON.stringify(payload));
+        const status = document.getElementById('summary-link-status');
+        status.textContent = 'Visit data saved. Opening summary.html... (Upload summary.html to your GitHub folder whenever you are ready.)';
+        window.location.href = 'summary.html';
+      });
 
       app.addEventListener('change', updateUI);
       app.addEventListener('input', updateUI);
-
-      document.getElementById('print-summary-btn').addEventListener('click', () => {
-        window.print();
-      });
 
       document.getElementById('reset-all-btn').addEventListener('click', () => {
         savedEpisodes.length = 0;
@@ -1615,6 +1578,7 @@
           el.value = '';
         });
         document.getElementById('episode-status-msg').textContent = '';
+        document.getElementById('summary-link-status').textContent = '';
         updateUI();
       });
 
