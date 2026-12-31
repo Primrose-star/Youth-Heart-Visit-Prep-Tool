@@ -108,10 +108,11 @@
     table.episode-table {
       width: 100%;
       border-collapse: collapse;
-      table-layout: fixed;
+      table-layout: auto;
       background-color: var(--card-bg);
       margin-bottom: 12px;
       font-size: 0.93rem;
+      line-height: 1.45;
     }
 
     table.episode-table th,
@@ -193,25 +194,77 @@
     }
 
     @media print {
-      /* Adjust PRINT_SCALE here (e.g. 0.8 = 80%, 0.85 = 85%) */
-      :root {
-        --print-scale: 0.78;
-      }
-
       body {
         background-color: #ffffff;
         padding: 0;
         margin: 0;
+        font-size: 12.5px;
+        line-height: 1.32;
       }
       .summary-sheet {
         box-shadow: none;
         border: none;
         padding: 0;
         margin: 0;
-        width: calc(100% / var(--print-scale));
-        max-width: none;
-        transform: scale(var(--print-scale));
-        transform-origin: top left;
+        max-width: 100%;
+        width: 100%;
+      }
+      .doc-header {
+        margin-bottom: 10px;
+      }
+      h1 {
+        font-size: 1.65rem;
+        margin: 0 0 6px;
+      }
+      .meta-line {
+        font-size: 0.9rem;
+        margin: 2px 0;
+      }
+      h2 {
+        font-size: 1.15rem;
+        margin: 12px 0 6px;
+      }
+      .pill-box {
+        padding: 7px 14px;
+        margin-bottom: 8px;
+        font-size: 0.88rem;
+      }
+      .two-col {
+        gap: 10px;
+        margin-bottom: 8px;
+      }
+      .two-col .pill-box {
+        padding: 8px 12px;
+      }
+      .pill-title {
+        font-size: 0.9rem;
+        margin-bottom: 4px;
+      }
+      .pill-box ul {
+        margin: 2px 0 0;
+        padding-left: 16px;
+      }
+      .pill-box li {
+        margin-bottom: 2px;
+      }
+      table.episode-table {
+        margin-bottom: 8px;
+        font-size: 0.85rem;
+        line-height: 1.32;
+      }
+      table.episode-table th,
+      table.episode-table td {
+        padding: 5px 7px;
+      }
+      .standing-center p {
+        margin: 2px 0;
+      }
+      .questions-box {
+        padding: 9px 16px;
+      }
+      .doc-footer {
+        margin-top: 10px;
+        font-size: 0.8rem;
       }
       .no-print {
         display: none !important;
@@ -242,10 +295,10 @@
       <table class="episode-table" id="episode-summary-table">
         <thead>
           <tr>
-            <th style="width: 5%;">#</th>
-            <th style="width: 21%;">When &amp; How Long</th>
-            <th style="width: 42%;">What Happened &amp; Pattern</th>
-            <th style="width: 32%;">Triggers &amp; What Helped</th>
+            <th>#</th>
+            <th>When &amp; How Long</th>
+            <th>What Happened &amp; Pattern</th>
+            <th>Triggers &amp; What Helped</th>
           </tr>
         </thead>
         <tbody id="episode-table-body"></tbody>
@@ -283,6 +336,10 @@
       </div>
     </section>
 
+    <footer class="doc-footer">
+      *Only for educational communication support. Always discuss symptoms with a qualified healthcare professional*
+    </footer>
+
     <div class="action-bar no-print">
       <button type="button" class="btn" id="print-btn">Print / Save Summary</button>
       <a href="index.html"><button type="button" class="btn">Back to Form</button></a>
@@ -306,21 +363,36 @@
       const history = (data && data.history) || {};
       const standing = (data && data.standingCheck) || {};
 
+      function extractSegment(fullText, prefix) {
+        const chunks = fullText.split(' • ');
+        const match = chunks.find((c) => c.toLowerCase().startsWith(prefix.toLowerCase()));
+        return match ? match.slice(prefix.length).trim() : '';
+      }
+
       // 1. Personal Red Flags
       const redFlagItems = [];
       const priorSym = Array.isArray(history.priorSymptoms) ? history.priorSymptoms : [];
-      if (priorSym.some((x) => x.value === 'syncope_exertion')) redFlagItems.push('Fainting during/after exercise or startle');
-      if (priorSym.some((x) => x.value === 'chest_pain_exertion')) redFlagItems.push('Chest pain/pressure during exercise');
-      if (priorSym.some((x) => x.value === 'sob_exertion')) redFlagItems.push('Out-of-breath/tired more than peers during activity');
+      if (priorSym.some((x) => x.value === 'syncope_exertion')) redFlagItems.push('Fainting or near-fainting with exertion or startle');
+      if (priorSym.some((x) => x.value === 'chest_pain_exertion')) redFlagItems.push('Chest pain or pressure with exertion');
+      if (priorSym.some((x) => x.value === 'sob_exertion')) redFlagItems.push('Disproportionate shortness of breath or fatigue with activity');
 
-      episodes.forEach((ep, idx) => {
+      episodes.forEach((ep) => {
+        const txt = ep.text || '';
+        const feeling = extractSegment(txt, 'Main feeling: ');
+        const during = extractSegment(txt, 'During episode: ');
+        const detail = [feeling, during].filter(Boolean).join(', ');
         if (ep.hasRedFlag) {
-          redFlagItems.push(`Red-flag symptom logged in Episode ${idx + 1}`);
+          redFlagItems.push(detail ? `${detail} (flagged on episode)` : 'Flagged symptom during episode');
+        } else if (
+          /palpitation|racing|pound|flutter|chest|faint|syncope|dizzy|lighthead|shortness of breath/i.test(detail)
+        ) {
+          redFlagItems.push(detail);
         }
       });
 
+      const uniqueRedFlags = [...new Set(redFlagItems)];
       document.getElementById('personal-red-flags-text').textContent =
-        redFlagItems.length ? redFlagItems.join(' • ') : 'None reported';
+        uniqueRedFlags.length ? uniqueRedFlags.join('. ') + '.' : 'None reported';
 
       // 2. Family Cardiac History
       const famParts = [];
@@ -364,52 +436,49 @@
           famParts.push('No family cardiac history flags reported');
         }
       }
-      document.getElementById('family-history-text').textContent = famParts.join(' • ');
+      document.getElementById('family-history-text').textContent = famParts.join('. ');
 
       // 3. Recent Episode Summary Table
       const tbody = document.getElementById('episode-table-body');
-      function extractSegment(fullText, prefix) {
-        const chunks = fullText.split(' • ');
-        const match = chunks.find((c) => c.toLowerCase().startsWith(prefix.toLowerCase()));
-        return match ? match.slice(prefix.length) : '';
-      }
-
       const rowsHtml = [];
       for (let i = 0; i < episodes.length; i++) {
         const ep = episodes[i];
         const txt = ep.text || '';
         const when = extractSegment(txt, 'When: ');
         const dur = extractSegment(txt, 'Duration: ');
-        const whenHowLong = [when, dur ? `Lasted ${dur}` : ''].filter(Boolean).join(' • ') || '—';
+        const whenHowLong = [
+          when ? `When: ${when}` : '',
+          dur ? `Duration: ${dur}` : ''
+        ].filter(Boolean).join('. ') || '—';
 
         const mainFeeling = extractSegment(txt, 'Main feeling: ');
         const start = extractSegment(txt, 'Start: ');
         const stop = extractSegment(txt, 'Stop: ');
         const freq = extractSegment(txt, 'Frequency: ');
-        const patternBits = [
-          start ? `Start: ${start}` : '',
-          stop ? `Stop: ${stop}` : '',
-          freq ? `Freq: ${freq}` : ''
-        ].filter(Boolean).join(', ');
-        const whatHappened = [mainFeeling, patternBits].filter(Boolean).join(' — ') || txt;
+        const during = extractSegment(txt, 'During episode: ');
+        const whatHappened = [
+          mainFeeling ? `Symptom: ${mainFeeling}` : '',
+          start ? `Onset: ${start}` : '',
+          stop ? `Offset: ${stop}` : '',
+          freq ? `Frequency: ${freq}` : '',
+          during ? `Accompanying: ${during}` : ''
+        ].filter(Boolean).join('. ') || txt;
 
         const activity = extractSegment(txt, 'Activity right before: ');
         const stress = extractSegment(txt, 'Stress/emotion right before: ');
         const relief = extractSegment(txt, 'What helped: ');
-        const during = extractSegment(txt, 'During episode: ');
-        const notes = [
-          activity ? `Before: ${activity}` : '',
-          stress ? `Mood: ${stress}` : '',
-          relief ? `Helped: ${relief}` : '',
-          during ? `With: ${during}` : ''
-        ].filter(Boolean).join(' • ') || '—';
+        const triggersAndRelief = [
+          activity ? `Activity before: ${activity}` : '',
+          stress ? `Mood/stress before: ${stress}` : '',
+          relief ? `What helped: ${relief}` : ''
+        ].filter(Boolean).join('. ') || '—';
 
         rowsHtml.push(`
           <tr>
             <td>${i + 1}</td>
             <td>${whenHowLong}</td>
             <td>${whatHappened}</td>
-            <td>${notes}</td>
+            <td>${triggersAndRelief}</td>
           </tr>
         `);
       }
