@@ -476,33 +476,13 @@
         symLine.innerHTML = `<strong>Symptoms While Standing:</strong> ${syms}`;
       }
 
-      // 6. Personalized Questions To Ask
+      // 6. Questions To Ask
       const qList = document.getElementById('questions-to-ask-list');
       const personalQuestions = [
-        'Based on my episodes and personal/family history, do you recommend tests like an ECG, bloodwork, or a wearable heart monitor?'
+        'Could any of my current medications, supplements, or caffeine intake be triggering or worsening these episodes?',
+        'Are my sleep or hydration habits something I should adjust or keep tracking before a follow-up?',
+        'Between now and my next check-in, what specific symptom changes should I log or let your office know about?'
       ];
-
-      if (episodes.length > 0) {
-        personalQuestions.push(
-          `I logged ${episodes.length} recent episode${episodes.length === 1 ? '' : 's'}—do the timing, triggers, or how they start and stop point toward a specific cause?`
-        );
-      }
-
-      if (stimVal !== 'Not recorded' || fluidVal !== 'Not recorded' || sleepVal !== 'Not recorded' || medsVal !== 'Not recorded') {
-        personalQuestions.push(
-          'Could my sleep, hydration, caffeine/stimulants, or medications/supplements be playing a role in these symptoms?'
-        );
-      }
-
-      if (typeof standing.maxDeltaBpm === 'number' && standing.maxDeltaBpm >= 40) {
-        personalQuestions.push(
-          `My heart rate jumped by ${standing.maxDeltaBpm} bpm when standing up—what does that mean and should I check it again?`
-        );
-      }
-
-      personalQuestions.push(
-        'What specific warning signs mean I should stop exercising or seek urgent or emergency care right away?'
-      );
 
       qList.innerHTML = personalQuestions.map((q) => `<li>${q}</li>`).join('');
 
